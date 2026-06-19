@@ -1,0 +1,333 @@
+import Link from "next/link";
+import { createClient } from "@/lib/supabase/server";
+import { getAppContext } from "@/lib/auth";
+import { Card } from "@/components/ui/Card";
+import { ProgressBar } from "@/components/ui/ProgressBar";
+import { Badge } from "@/components/ui/Badge";
+import { DepartmentProgress } from "@/lib/types";
+import { timeAgo, PRIORITY_META } from "@/lib/utils";
+
+export default async function DashboardPage() {
+  const { profile, isAdmin } = await getAppContext();
+  const supabase = createClient();
+
+  // Department progress from the view
+  const { data: progressRows } = await supabase
+    .from("v_department_progress")
+    .select("*")
+    .order("department_name", { ascending: true });
+
+  const departments = (progressRows || []) as DepartmentProgress[];
+
+  // Aggregate stats
+  const totalTasks = departments.reduce((s, d) => s + d.total_tasks, 0);
+  const completedTasks = departments.reduce(
+    (s, d) => s + d.completed_tasks,
+    0
+  );
+  const pendingTasks = departments.reduce((s, d) => s + d.pending_tasks, 0);
+  const overdueTasks = departments.reduce(
+    (s, d) => s + d.overdue_tasks,
+    0
+  );
+  const overallProgress =
+    totalTasks > 0 ? Math.round((completedTasks / totalTasks) * 100) : 0;
+
+  // Recent activity (all rows)
+  const { data: recentActivity } = await supabase
+    .from("activity_log")
+    .select("*, profiles(full_name, avatar_url)")
+    .order("created_at", { ascending: false });
+
+  // My tasks (assigned to me, not completed)
+  const { data: myTasks } = await supabase
+    .from("tasks")
+    .select(
+      "id, title, priority, due_date, is_completed, lists(name, boards(name, department_id))"
+    )
+    .eq("assigned_to", profile.id)
+    .eq("is_completed", false)
+    .order("due_date", { ascending: true, nullsFirst: false })
+    .limit(5);
+
+  return (
+    <div className="p-6 lg:p-8 max-w-7xl mx-auto">
+      {/* Header */}
+      <div className="flex items-center justify-between mb-8">
+        <div>
+          <h1 className="text-2xl font-bold text-slate-900">
+            Welcome back, {profile.full_name?.split(" ")[0] || "there"} 👋
+          </h1>
+          <p className="text-slate-500 mt-1">
+            Here&apos;s how your team is doing today.
+          </p>
+        </div>
+        <Link href="/app/boards">
+          <button className="inline-flex items-center gap-2 h-10 px-4 rounded-lg bg-brand-600 text-white text-sm font-medium hover:bg-brand-700">
+            View boards →
+          </button>
+        </Link>
+      </div>
+
+      {/* Overall stats */}
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+        <StatCard
+          label="Total tasks"
+          value={totalTasks}
+          icon="📋"
+          tone="slate"
+        />
+        <StatCard
+          label="Completed"
+          value={completedTasks}
+          icon="✅"
+          tone="emerald"
+        />
+        <StatCard
+          label="In progress"
+          value={pendingTasks}
+          icon="🔄"
+          tone="blue"
+        />
+        <StatCard
+          label="Overdue"
+          value={overdueTasks}
+          icon="⏰"
+          tone="red"
+        />
+      </div>
+
+      {/* Department progress — the main feature */}
+      <section className="mb-10">
+        <div className="flex items-center justify-between mb-4">
+          <div>
+            <h2 className="text-lg font-semibold text-slate-900">
+              Department progress
+            </h2>
+            <p className="text-sm text-slate-500">
+              Kon department koto dur agalo
+            </p>
+          </div>
+          <Link
+            href="/app/departments"
+            className="text-sm text-brand-600 font-medium hover:underline"
+          >
+            View all →
+          </Link>
+        </div>
+
+        {departments.length === 0 ? (
+          <Card className="p-10 text-center">
+            <div className="text-4xl mb-3">🏢</div>
+            <h3 className="font-semibold text-slate-900">No departments yet</h3>
+            <p className="text-sm text-slate-500 mt-1 mb-4">
+              {isAdmin
+                ? "Create your first department to start tracking work."
+                : "You haven't been added to any department yet."}
+            </p>
+            {isAdmin && (
+              <Link href="/app/departments">
+                <button className="h-10 px-4 rounded-lg bg-brand-600 text-white text-sm font-medium hover:bg-brand-700">
+                  Create department
+                </button>
+              </Link>
+            )}
+          </Card>
+        ) : (
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            {departments.map((dept) => (
+              <Link
+                key={dept.department_id}
+                href={`/app/departments/${dept.department_id}`}
+              >
+                <Card className="p-5 h-full hover:shadow-md transition-shadow cursor-pointer">
+                  <div className="flex items-start justify-between mb-4">
+                    <div className="flex items-center gap-3">
+                      <div
+                        className="h-10 w-10 rounded-lg flex items-center justify-center text-white font-bold"
+                        style={{ backgroundColor: dept.department_color }}
+                      >
+                        {dept.department_name.charAt(0).toUpperCase()}
+                      </div>
+                      <div>
+                        <h3 className="font-semibold text-slate-900">
+                          {dept.department_name}
+                        </h3>
+                        <p className="text-xs text-slate-500">
+                          {dept.total_tasks} task
+                          {dept.total_tasks !== 1 ? "s" : ""}
+                        </p>
+                      </div>
+                    </div>
+                    <span className="text-2xl font-bold text-slate-900">
+                      {dept.progress_percentage}%
+                    </span>
+                  </div>
+
+                  <ProgressBar value={dept.progress_percentage} />
+
+                  <div className="mt-4 flex flex-wrap gap-2">
+                    <Badge color="bg-emerald-100 text-emerald-700">
+                      {dept.completed_tasks} done
+                    </Badge>
+                    <Badge color="bg-blue-100 text-blue-700">
+                      {dept.pending_tasks} pending
+                    </Badge>
+                    {dept.overdue_tasks > 0 && (
+                      <Badge color="bg-red-100 text-red-700">
+                        {dept.overdue_tasks} overdue
+                      </Badge>
+                    )}
+                  </div>
+                </Card>
+              </Link>
+            ))}
+          </div>
+        )}
+      </section>
+
+      {/* Two-column: my tasks + activity */}
+      <div className="grid lg:grid-cols-2 gap-6">
+        {/* My tasks */}
+        <Card>
+          <div className="p-5 border-b border-slate-100 flex items-center justify-between">
+            <h2 className="font-semibold text-slate-900">My open tasks</h2>
+            <span className="text-xs text-slate-500">
+              {myTasks?.length || 0} assigned
+            </span>
+          </div>
+          <div className="divide-y divide-slate-100">
+            {myTasks && myTasks.length > 0 ? (
+              myTasks.map((t: any) => {
+                const meta = PRIORITY_META[t.priority as keyof typeof PRIORITY_META];
+                const overdue =
+                  t.due_date && new Date(t.due_date).getTime() < Date.now();
+                return (
+                  <Link
+                    key={t.id}
+                    href={`/app/boards?task=${t.id}`}
+                    className="flex items-center gap-3 p-4 hover:bg-slate-50 transition-colors"
+                  >
+                    <span className={`h-2 w-2 rounded-full ${meta.dot}`} />
+                    <div className="min-w-0 flex-1">
+                      <p className="text-sm font-medium text-slate-900 truncate">
+                        {t.title}
+                      </p>
+                      <p className="text-xs text-slate-500 truncate">
+                        {t.lists?.boards?.name}
+                        {t.due_date && (
+                          <span className={overdue ? "text-red-600 ml-2" : "ml-2"}>
+                            · due {timeAgo(t.due_date)}
+                          </span>
+                        )}
+                      </p>
+                    </div>
+                    <Badge color={meta.badge}>{meta.label}</Badge>
+                  </Link>
+                );
+              })
+            ) : (
+              <div className="p-10 text-center text-sm text-slate-500">
+                🎉 No open tasks assigned to you.
+              </div>
+            )}
+          </div>
+        </Card>
+
+        {/* Recent activity */}
+        <Card>
+          <div className="p-5 border-b border-slate-100">
+            <h2 className="font-semibold text-slate-900">Recent activity</h2>
+          </div>
+          <div className="divide-y divide-slate-100 overflow-y-auto max-h-[400px]">
+            {recentActivity && recentActivity.length > 0 ? (
+              recentActivity.map((a: any) => (
+                <div key={a.id} className="flex items-start gap-3 p-4">
+                  <div className="h-8 w-8 rounded-full bg-slate-100 flex items-center justify-center text-sm flex-shrink-0">
+                    {actionEmoji(a.action)}
+                  </div>
+                  <div className="min-w-0 flex-1 text-sm">
+                    <p className="text-slate-700">
+                      <span className="font-medium text-slate-900">
+                        {a.profiles?.full_name || "Someone"}
+                      </span>{" "}
+                      {actionText(a.action)}
+                    </p>
+                    <p className="text-xs text-slate-400 mt-0.5">
+                      {timeAgo(a.created_at)}
+                    </p>
+                  </div>
+                </div>
+              ))
+            ) : (
+              <div className="p-10 text-center text-sm text-slate-500">
+                No activity yet.
+              </div>
+            )}
+          </div>
+        </Card>
+      </div>
+    </div>
+  );
+}
+
+/* --- helpers --- */
+function StatCard({
+  label,
+  value,
+  icon,
+  tone,
+}: {
+  label: string;
+  value: number;
+  icon: string;
+  tone: "slate" | "emerald" | "blue" | "red";
+}) {
+  const tones = {
+    slate: "bg-slate-50 text-slate-600",
+    emerald: "bg-emerald-50 text-emerald-600",
+    blue: "bg-blue-50 text-blue-600",
+    red: "bg-red-50 text-red-600",
+  };
+  return (
+    <Card className="p-5">
+      <div className="flex items-center justify-between">
+        <span className="text-xs font-medium text-slate-500 uppercase tracking-wide">
+          {label}
+        </span>
+        <div
+          className={`h-8 w-8 rounded-lg flex items-center justify-center ${tones[tone]}`}
+        >
+          {icon}
+        </div>
+      </div>
+      <p className="mt-2 text-2xl font-bold text-slate-900">{value}</p>
+    </Card>
+  );
+}
+
+function actionEmoji(action: string): string {
+  const map: Record<string, string> = {
+    created: "✨",
+    updated: "✏️",
+    moved: "↔️",
+    assigned: "👤",
+    commented: "💬",
+    completed: "✅",
+    deleted: "🗑️",
+  };
+  return map[action] || "•";
+}
+
+function actionText(action: string): string {
+  const map: Record<string, string> = {
+    created: "created a task",
+    updated: "updated a task",
+    moved: "moved a task",
+    assigned: "was assigned a task",
+    commented: "commented on a task",
+    completed: "completed a task",
+    deleted: "deleted a task",
+  };
+  return map[action] || "did something";
+}

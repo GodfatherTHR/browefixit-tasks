@@ -1,0 +1,198 @@
+"use client";
+
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { useState } from "react";
+import { signOut } from "@/app/(auth)/actions";
+import { cn, getInitials } from "@/lib/utils";
+import { Avatar } from "@/components/ui/Avatar";
+import { Profile, Department } from "@/lib/types";
+
+interface SidebarProps {
+  profile: Profile;
+  departments: Department[];
+  isAdmin: boolean;
+}
+
+const navItems = [
+  { href: "/app", label: "Dashboard", icon: HomeIcon },
+  { href: "/app/boards", label: "Boards", icon: BoardIcon },
+  { href: "/app/departments", label: "Departments", icon: DeptIcon },
+];
+
+export function Sidebar({ profile, departments, isAdmin }: SidebarProps) {
+  const pathname = usePathname();
+  const [mobileOpen, setMobileOpen] = useState(false);
+
+  return (
+    <>
+      {/* Mobile top bar */}
+      <div className="lg:hidden sticky top-0 z-30 flex items-center justify-between h-14 px-4 bg-white border-b border-slate-200">
+        <Link href="/app" className="flex items-center gap-2">
+          <div className="h-7 w-7 rounded-md bg-brand-600 flex items-center justify-center text-white text-sm font-bold">
+            B
+          </div>
+          <span className="font-bold text-slate-900">Tasks</span>
+        </Link>
+        <button
+          onClick={() => setMobileOpen(!mobileOpen)}
+          className="h-9 w-9 inline-flex items-center justify-center rounded-lg hover:bg-slate-100"
+          aria-label="Toggle menu"
+        >
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+            {mobileOpen ? (
+              <>
+                <line x1="18" y1="6" x2="6" y2="18" />
+                <line x1="6" y1="6" x2="18" y2="18" />
+              </>
+            ) : (
+              <>
+                <line x1="3" y1="6" x2="21" y2="6" />
+                <line x1="3" y1="12" x2="21" y2="12" />
+                <line x1="3" y1="18" x2="21" y2="18" />
+              </>
+            )}
+          </svg>
+        </button>
+      </div>
+
+      {/* Backdrop on mobile */}
+      {mobileOpen && (
+        <div
+          className="lg:hidden fixed inset-0 z-30 bg-slate-900/50"
+          onClick={() => setMobileOpen(false)}
+        />
+      )}
+
+      {/* Sidebar */}
+      <aside
+        className={cn(
+          "fixed lg:sticky top-0 left-0 z-40 h-screen w-64 shrink-0 border-r border-slate-200 bg-white flex flex-col transition-transform",
+          mobileOpen ? "translate-x-0" : "-translate-x-full lg:translate-x-0"
+        )}
+      >
+        {/* Brand */}
+        <div className="h-16 flex items-center gap-2 px-5 border-b border-slate-100">
+          <div className="h-8 w-8 rounded-lg bg-brand-600 flex items-center justify-center text-white font-bold">
+            B
+          </div>
+          <span className="font-bold text-slate-900">Browefixit Tasks</span>
+        </div>
+
+        {/* Nav */}
+        <nav className="flex-1 overflow-y-auto p-3 space-y-1">
+          {navItems.map((item) => {
+            const active =
+              item.href === "/app"
+                ? pathname === "/app"
+                : pathname.startsWith(item.href);
+            const Icon = item.icon;
+            return (
+              <Link
+                key={item.href}
+                href={item.href}
+                onClick={() => setMobileOpen(false)}
+                className={cn(
+                  "flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-colors",
+                  active
+                    ? "bg-brand-50 text-brand-700"
+                    : "text-slate-600 hover:bg-slate-50 hover:text-slate-900"
+                )}
+              >
+                <Icon className="h-5 w-5" />
+                {item.label}
+              </Link>
+            );
+          })}
+
+          {/* Departments quick list */}
+          {departments.length > 0 && (
+            <div className="pt-4">
+              <p className="px-3 pb-1 text-xs font-semibold text-slate-400 uppercase tracking-wide">
+                Your Departments
+              </p>
+              {departments.map((dept) => {
+                const active = pathname === `/app/departments/${dept.id}`;
+                return (
+                  <Link
+                    key={dept.id}
+                    href={`/app/departments/${dept.id}`}
+                    onClick={() => setMobileOpen(false)}
+                    className={cn(
+                      "flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm transition-colors",
+                      active
+                        ? "bg-slate-100 text-slate-900"
+                        : "text-slate-600 hover:bg-slate-50"
+                    )}
+                  >
+                    <span
+                      className="h-2.5 w-2.5 rounded-full"
+                      style={{ backgroundColor: dept.color }}
+                    />
+                    <span className="truncate">{dept.name}</span>
+                  </Link>
+                );
+              })}
+            </div>
+          )}
+        </nav>
+
+        {/* User card */}
+        <div className="p-3 border-t border-slate-100">
+          <div className="flex items-center gap-3 px-2 py-2 rounded-lg">
+            <Avatar name={profile.full_name} src={profile.avatar_url} size="sm" />
+            <div className="min-w-0 flex-1">
+              <p className="text-sm font-medium text-slate-900 truncate">
+                {profile.full_name || "User"}
+              </p>
+              <p className="text-xs text-slate-500 truncate">
+                {isAdmin ? "Admin" : "Member"}
+              </p>
+            </div>
+          </div>
+          <form action={signOut}>
+            <button
+              type="submit"
+              className="mt-1 w-full flex items-center gap-2 rounded-lg px-3 py-2 text-sm text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition-colors"
+            >
+              <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+                <polyline points="16 17 21 12 16 7" />
+                <line x1="21" y1="12" x2="9" y2="12" />
+              </svg>
+              Sign out
+            </button>
+          </form>
+        </div>
+      </aside>
+    </>
+  );
+}
+
+/* --- Icons --- */
+function HomeIcon({ className }: { className?: string }) {
+  return (
+    <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M3 9.5 12 3l9 6.5V20a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z" />
+    </svg>
+  );
+}
+function BoardIcon({ className }: { className?: string }) {
+  return (
+    <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <rect x="3" y="3" width="6" height="18" rx="1" />
+      <rect x="10" y="3" width="6" height="12" rx="1" />
+      <rect x="17" y="3" width="4" height="8" rx="1" />
+    </svg>
+  );
+}
+function DeptIcon({ className }: { className?: string }) {
+  return (
+    <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+      <circle cx="9" cy="7" r="4" />
+      <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+      <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+    </svg>
+  );
+}
