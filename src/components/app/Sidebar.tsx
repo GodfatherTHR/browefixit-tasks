@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { signOut } from "@/app/(auth)/actions";
-import { cn, getInitials } from "@/lib/utils";
+import { cn } from "@/lib/utils";
 import { Avatar } from "@/components/ui/Avatar";
 import { Profile, Department } from "@/lib/types";
 
@@ -28,16 +28,16 @@ export function Sidebar({ profile, departments, isAdmin }: SidebarProps) {
   return (
     <>
       {/* Mobile top bar */}
-      <div className="lg:hidden sticky top-0 z-30 flex items-center justify-between h-14 px-4 bg-white border-b border-line">
+      <div className="lg:hidden sticky top-0 z-30 flex items-center justify-between h-14 px-4 bg-black/70 backdrop-blur-xl border-b border-white/10">
         <Link href="/app" className="flex items-center gap-2">
-          <div className="h-7 w-7 rounded-md bg-brand-500 flex items-center justify-center text-white text-sm font-bold">
+          <div className="h-7 w-7 rounded-md bg-brand-500 flex items-center justify-center text-white text-sm font-bold shadow-[0_0_16px_rgba(255,77,31,0.4)]">
             B
           </div>
-          <span className="font-bold text-ink">Tasks</span>
+          <span className="font-bold text-white">Tasks</span>
         </Link>
         <button
           onClick={() => setMobileOpen(!mobileOpen)}
-          className="h-9 w-9 inline-flex items-center justify-center rounded-lg hover:bg-brand-50"
+          className="h-9 w-9 inline-flex items-center justify-center rounded-lg text-white/60 hover:bg-white/[0.08] hover:text-white transition-colors"
           aria-label="Toggle menu"
         >
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
@@ -60,7 +60,7 @@ export function Sidebar({ profile, departments, isAdmin }: SidebarProps) {
       {/* Backdrop on mobile */}
       {mobileOpen && (
         <div
-          className="lg:hidden fixed inset-0 z-30 bg-ink/50"
+          className="lg:hidden fixed inset-0 z-30 bg-black/60 backdrop-blur-sm"
           onClick={() => setMobileOpen(false)}
         />
       )}
@@ -68,16 +68,19 @@ export function Sidebar({ profile, departments, isAdmin }: SidebarProps) {
       {/* Sidebar */}
       <aside
         className={cn(
-          "fixed lg:sticky top-0 left-0 z-40 h-screen w-64 shrink-0 border-r border-line bg-white flex flex-col transition-transform",
+          "fixed lg:sticky top-0 left-0 z-40 h-screen w-64 shrink-0",
+          "border-r border-white/10",
+          "bg-[#0a0a0a]/80 backdrop-blur-2xl",
+          "flex flex-col transition-transform",
           mobileOpen ? "translate-x-0" : "-translate-x-full lg:translate-x-0"
         )}
       >
         {/* Brand */}
-        <div className="h-16 flex items-center gap-2 px-5 border-b border-line">
-          <div className="h-8 w-8 rounded-lg bg-brand-500 flex items-center justify-center text-white font-bold">
+        <div className="h-16 flex items-center gap-2 px-5 border-b border-white/10">
+          <div className="h-8 w-8 rounded-lg bg-brand-500 flex items-center justify-center text-white font-bold shadow-[0_0_20px_rgba(255,77,31,0.4)]">
             B
           </div>
-          <span className="font-bold text-ink">Browefixit Tasks</span>
+          <span className="font-bold text-white">Browefixit Tasks</span>
         </div>
 
         {/* Nav */}
@@ -94,10 +97,10 @@ export function Sidebar({ profile, departments, isAdmin }: SidebarProps) {
                 href={item.href}
                 onClick={() => setMobileOpen(false)}
                 className={cn(
-                  "flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-colors",
+                  "flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition-all duration-200",
                   active
-                    ? "bg-brand-50 text-brand-700"
-                    : "text-muted hover:bg-brand-50 hover:text-ink"
+                    ? "bg-brand-500/15 text-brand-400 border border-brand-500/20 shadow-[0_0_12px_rgba(255,77,31,0.1)]"
+                    : "text-white/50 hover:bg-white/[0.06] hover:text-white/80 border border-transparent"
                 )}
               >
                 <Icon className="h-5 w-5" />
@@ -108,8 +111,8 @@ export function Sidebar({ profile, departments, isAdmin }: SidebarProps) {
 
           {/* Departments quick list */}
           {departments.length > 0 && (
-            <div className="pt-4">
-              <p className="px-3 pb-1 text-xs font-semibold text-muted uppercase tracking-wide">
+            <div className="pt-5">
+              <p className="px-3 pb-2 text-[11px] font-semibold text-white/30 uppercase tracking-wider">
                 Your Departments
               </p>
               {departments.map((dept) => {
@@ -120,15 +123,15 @@ export function Sidebar({ profile, departments, isAdmin }: SidebarProps) {
                     href={`/app/departments/${dept.id}`}
                     onClick={() => setMobileOpen(false)}
                     className={cn(
-                      "flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm transition-colors",
+                      "flex items-center gap-2.5 rounded-xl px-3 py-2 text-sm transition-all duration-200",
                       active
-                        ? "bg-brand-50 text-ink"
-                        : "text-muted hover:bg-brand-50"
+                        ? "bg-white/[0.08] text-white"
+                        : "text-white/45 hover:bg-white/[0.05] hover:text-white/70"
                     )}
                   >
                     <span
-                      className="h-2.5 w-2.5 rounded-full"
-                      style={{ backgroundColor: dept.color }}
+                      className="h-2.5 w-2.5 rounded-full shadow-[0_0_8px_currentColor]"
+                      style={{ backgroundColor: dept.color, color: dept.color }}
                     />
                     <span className="truncate">{dept.name}</span>
                   </Link>
@@ -139,17 +142,17 @@ export function Sidebar({ profile, departments, isAdmin }: SidebarProps) {
         </nav>
 
         {/* User card */}
-        <div className="p-3 border-t border-line">
+        <div className="p-3 border-t border-white/10">
           <Link
             href="/app/profile"
-            className="flex items-center gap-3 px-2 py-2 rounded-lg hover:bg-brand-50 transition-colors"
+            className="flex items-center gap-3 px-2 py-2 rounded-xl hover:bg-white/[0.06] transition-colors"
           >
             <Avatar name={profile.full_name} src={profile.avatar_url} size="sm" />
             <div className="min-w-0 flex-1">
-              <p className="text-sm font-medium text-ink truncate">
+              <p className="text-sm font-medium text-white truncate">
                 {profile.full_name || "User"}
               </p>
-              <p className="text-xs text-muted truncate">
+              <p className="text-xs text-white/40 truncate">
                 {isAdmin ? "Admin" : "Member"}
               </p>
             </div>
@@ -157,7 +160,7 @@ export function Sidebar({ profile, departments, isAdmin }: SidebarProps) {
           <form action={signOut}>
             <button
               type="submit"
-              className="mt-1 w-full flex items-center gap-2 rounded-lg px-3 py-2 text-sm text-muted hover:bg-brand-50 hover:text-ink transition-colors"
+              className="mt-1 w-full flex items-center gap-2 rounded-xl px-3 py-2 text-sm text-white/40 hover:bg-white/[0.06] hover:text-white/70 transition-colors"
             >
               <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                 <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />

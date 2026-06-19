@@ -27,17 +27,17 @@ export function TaskCard({
   return (
     <div
       onClick={onClick}
-      className="bg-white rounded-lg p-3 shadow-sm border border-line hover:border-brand-500 hover:shadow-md transition-all cursor-pointer group"
+      className="rounded-xl p-3 border border-white/10 bg-white/[0.04] backdrop-blur-sm hover:border-brand-500/40 hover:bg-white/[0.07] hover:shadow-[0_4px_20px_rgba(255,77,31,0.1)] transition-all duration-200 cursor-pointer group"
     >
       {/* Title row */}
       <div className="flex items-start gap-2">
         {/* Complete checkbox */}
         <button
           onClick={handleCompleteClick}
-          className={`mt-0.5 h-5 w-5 rounded-full border-2 flex-shrink-0 flex items-center justify-center transition-colors ${
+          className={`mt-0.5 h-5 w-5 rounded-full border-2 flex-shrink-0 flex items-center justify-center transition-all duration-200 ${
             task.is_completed
-              ? "border-emerald-500 bg-emerald-500"
-              : "border-line hover:border-brand-500 hover:bg-brand-50"
+              ? "border-emerald-500 bg-emerald-500 shadow-[0_0_10px_rgba(16,185,129,0.3)]"
+              : "border-white/20 hover:border-brand-500 hover:bg-brand-500/10"
           }`}
           title={task.is_completed ? "Mark as incomplete" : "Mark as complete"}
         >
@@ -51,8 +51,8 @@ export function TaskCard({
         <p
           className={`text-sm leading-snug flex-1 ${
             task.is_completed
-              ? "line-through text-muted"
-              : "text-ink font-medium"
+              ? "line-through text-white/30"
+              : "text-white font-medium"
           }`}
         >
           {task.title}
@@ -61,7 +61,7 @@ export function TaskCard({
 
       {/* Completed time */}
       {task.is_completed && task.completed_at && (
-        <p className="ml-7 mt-1 text-xs text-emerald-600 flex items-center gap-1">
+        <p className="ml-7 mt-1 text-xs text-emerald-400/80 flex items-center gap-1">
           <svg className="h-3 w-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
             <circle cx="12" cy="12" r="10" />
             <polyline points="12 6 12 12 16 14" />
@@ -83,7 +83,7 @@ export function TaskCard({
           {task.due_date && (
             <span
               className={`inline-flex items-center gap-1 text-xs ${
-                overdue ? "text-red-600 font-medium" : "text-muted"
+                overdue ? "text-red-400 font-medium" : "text-white/40"
               }`}
             >
               <svg className="h-3 w-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
@@ -97,7 +97,7 @@ export function TaskCard({
           )}
 
           {checklistTotal > 0 && (
-            <span className="inline-flex items-center gap-1 text-xs text-muted">
+            <span className="inline-flex items-center gap-1 text-xs text-white/40">
               <svg className="h-3 w-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                 <polyline points="9 11 12 14 22 4" />
                 <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" />

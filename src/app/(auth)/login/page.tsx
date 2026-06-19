@@ -1,84 +1,65 @@
 "use client";
 
 import { Suspense } from "react";
-import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { signIn } from "../actions";
-import { Button } from "@/components/ui/Button";
-import { Input } from "@/components/ui/Input";
+import { SignInPage } from "@/components/ui/sign-in";
+import type { Testimonial } from "@/components/ui/sign-in";
 
-function LoginForm() {
+const testimonials: Testimonial[] = [
+  {
+    avatarSrc: "https://randomuser.me/api/portraits/women/57.jpg",
+    name: "Sarah Chen",
+    handle: "@sarahdigital",
+    text: "Amazing platform! The task boards keep our whole team aligned effortlessly.",
+  },
+  {
+    avatarSrc: "https://randomuser.me/api/portraits/men/64.jpg",
+    name: "Marcus Johnson",
+    handle: "@marcustech",
+    text: "Clean design, powerful features, and the department tracking is a game-changer.",
+  },
+  {
+    avatarSrc: "https://randomuser.me/api/portraits/men/32.jpg",
+    name: "David Martinez",
+    handle: "@davidcreates",
+    text: "Best task manager we've used. Intuitive, reliable, and genuinely helpful for productivity.",
+  },
+];
+
+function LoginInner() {
   const params = useSearchParams();
   const error = params.get("error");
   const redirect = params.get("redirect") || "/app";
 
   return (
-    <div className="space-y-8">
-      <div className="lg:hidden flex items-center gap-2 mb-8">
-        <div className="h-9 w-9 rounded-lg bg-brand-600 flex items-center justify-center text-white font-bold">
-          B
-        </div>
-        <span className="text-xl font-bold text-ink">Browefixit Tasks</span>
-      </div>
-
-      <div className="space-y-2">
-        <h2 className="text-2xl font-bold text-ink">Welcome back</h2>
-        <p className="text-muted">
-          Sign in to manage your team&apos;s tasks and boards.
-        </p>
-      </div>
-
-      {error && (
-        <div className="bg-red-600/10 border border-red-600/20 text-red-600 text-sm rounded-lg p-3">
-          {error}
-        </div>
-      )}
-
-      <form action={signIn} className="space-y-5">
-        <input type="hidden" name="redirect" value={redirect} />
-        <div className="space-y-1.5">
-          <label className="text-sm font-medium text-ink/80">Email</label>
-          <Input
-            type="email"
-            name="email"
-            required
-            placeholder="you@browefixit.com"
-            autoComplete="email"
-          />
-        </div>
-        <div className="space-y-1.5">
-          <label className="text-sm font-medium text-ink/80">Password</label>
-          <Input
-            type="password"
-            name="password"
-            required
-            placeholder="••••••••"
-            autoComplete="current-password"
-          />
-        </div>
-
-        <Button type="submit" size="lg" className="w-full">
-          Sign in
-        </Button>
-      </form>
-
-      <p className="text-center text-sm text-muted">
-        Don&apos;t have an account?{" "}
-        <Link
-          href="/signup"
-          className="text-brand-500 font-medium hover:underline"
-        >
-          Sign up
-        </Link>
-      </p>
-    </div>
+    <SignInPage
+      title={
+        <span className="font-light text-white tracking-tighter">
+          Welcome back
+        </span>
+      }
+      description="Sign in to manage your team's tasks and boards."
+      heroImageSrc="https://images.unsplash.com/photo-1642615835477-d303d7dc9ee9?w=2160&q=80"
+      testimonials={testimonials}
+      formAction={signIn}
+      hiddenFields={{ redirect }}
+      error={error}
+      signUpHref="/signup"
+    />
   );
 }
 
 export default function LoginPage() {
   return (
-    <Suspense fallback={<div className="text-muted">Loading...</div>}>
-      <LoginForm />
+    <Suspense
+      fallback={
+        <div className="h-screen w-screen bg-[#030303] flex items-center justify-center text-white/40">
+          Loading...
+        </div>
+      }
+    >
+      <LoginInner />
     </Suspense>
   );
 }

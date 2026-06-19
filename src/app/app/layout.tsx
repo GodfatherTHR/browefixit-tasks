@@ -39,7 +39,7 @@ export default async function AppLayout({
     [];
 
   return (
-    <div className="flex min-h-screen bg-paper">
+    <div className="flex min-h-screen glass-app-bg app-glass-shell">
       <Sidebar
         profile={profile}
         departments={departments}

@@ -4,7 +4,7 @@ import { InputHTMLAttributes, TextareaHTMLAttributes, forwardRef } from "react";
 import { cn } from "@/lib/utils";
 
 const baseClass =
-  "w-full rounded-lg border border-line bg-white px-3.5 py-2.5 text-sm text-ink placeholder:text-muted transition-colors focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20 disabled:bg-paper disabled:text-muted";
+  "w-full rounded-xl border border-white/10 bg-white/[0.05] backdrop-blur-sm px-3.5 py-2.5 text-sm text-white placeholder:text-white/30 transition-all duration-200 focus:border-brand-500/50 focus:outline-none focus:ring-2 focus:ring-brand-500/20 focus:bg-white/[0.08] disabled:bg-white/[0.02] disabled:text-white/30";
 
 interface InputProps extends InputHTMLAttributes<HTMLInputElement> {}
 

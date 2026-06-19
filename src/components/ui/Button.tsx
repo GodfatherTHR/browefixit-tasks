@@ -14,13 +14,15 @@ interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 
 const variants: Record<Variant, string> = {
   primary:
-    "bg-brand-500 text-white hover:bg-brand-600 active:bg-brand-700 shadow-sm",
+    "bg-brand-500/80 text-white backdrop-blur-xl border border-brand-400/30 hover:bg-brand-500 hover:border-brand-400/50 hover:shadow-[0_0_24px_rgba(255,77,31,0.35)] active:bg-brand-600",
   secondary:
-    "bg-line/60 text-ink/80 hover:bg-brand-100 active:bg-brand-200",
-  ghost: "text-muted hover:bg-brand-50 active:bg-brand-100",
-  danger: "bg-red-600 text-white hover:bg-red-700 active:bg-red-800 shadow-sm",
+    "bg-white/[0.07] text-white/80 backdrop-blur-xl border border-white/10 hover:bg-white/[0.12] hover:border-white/20 hover:text-white active:bg-white/[0.16]",
+  ghost:
+    "text-white/60 hover:bg-white/[0.08] hover:text-white/90 active:bg-white/[0.12] backdrop-blur-sm",
+  danger:
+    "bg-red-500/70 text-white backdrop-blur-xl border border-red-400/30 hover:bg-red-500/90 hover:border-red-400/50 hover:shadow-[0_0_18px_rgba(239,68,68,0.3)] active:bg-red-600",
   outline:
-    "border border-line bg-white text-ink/80 hover:bg-brand-50 active:bg-brand-100",
+    "border border-white/15 bg-white/[0.04] text-white/80 backdrop-blur-xl hover:bg-white/[0.09] hover:border-white/25 hover:text-white active:bg-white/[0.14]",
 };
 
 const sizes: Record<Size, string> = {
@@ -37,9 +39,9 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
         ref={ref}
         disabled={disabled || loading}
         className={cn(
-          "inline-flex items-center justify-center gap-2 rounded-lg font-medium transition-colors",
-          "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2",
-          "disabled:opacity-50 disabled:cursor-not-allowed",
+          "inline-flex items-center justify-center gap-2 rounded-xl font-medium transition-all duration-200",
+          "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500/50 focus-visible:ring-offset-2 focus-visible:ring-offset-[#030303]",
+          "disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:shadow-none",
           variants[variant],
           sizes[size],
           className

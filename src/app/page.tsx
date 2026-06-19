@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { createClient } from "@/lib/supabase/server";
 import { Button } from "@/components/ui/Button";
-import ShaderBackground from "@/components/ui/shader-background";
+import { HeroGeometric } from "@/components/ui/shape-landing-hero";
 
 export default async function LandingPage() {
   const supabase = await createClient();
@@ -10,15 +10,15 @@ export default async function LandingPage() {
   } = await supabase.auth.getUser();
 
   return (
-    <div className="min-h-screen bg-paper">
+    <div className="min-h-screen bg-[#030303] text-white">
       {/* Nav */}
-      <header className="sticky top-0 z-40 border-b border-line bg-paper/80 backdrop-blur">
+      <header className="sticky top-0 z-40 border-b border-brand-500/20 bg-black/75 backdrop-blur-xl">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 h-16 flex items-center justify-between">
           <Link href="/" className="flex items-center gap-2">
-            <div className="h-8 w-8 rounded-lg bg-brand-500 flex items-center justify-center text-white font-bold">
+            <div className="h-8 w-8 rounded-lg bg-brand-500 flex items-center justify-center text-white font-bold shadow-[0_0_24px_rgba(255,77,31,0.45)]">
               B
             </div>
-            <span className="text-lg font-bold text-ink">
+            <span className="text-lg font-bold text-white">
               Browefixit Tasks
             </span>
           </Link>
@@ -30,7 +30,11 @@ export default async function LandingPage() {
             ) : (
               <>
                 <Link href="/login">
-                  <Button variant="ghost" size="sm">
+                  <Button
+                    variant="ghost"
+                    size="sm"
+                    className="text-white/75 hover:bg-brand-500/10 hover:text-white"
+                  >
                     Sign in
                   </Button>
                 </Link>
@@ -44,24 +48,19 @@ export default async function LandingPage() {
       </header>
 
       {/* Hero */}
-      <section className="relative overflow-hidden">
-        <ShaderBackground />
-        <div className="relative mx-auto max-w-6xl px-4 sm:px-6 pt-20 pb-24 text-center">
-          <div className="inline-flex items-center gap-2 rounded-full border border-brand-200 bg-brand-50 px-4 py-1.5 text-sm font-medium text-brand-700 mb-6">
-            <span className="h-2 w-2 rounded-full bg-brand-500 animate-pulse" />
-            Built for the Browefixit team
-          </div>
-          <h1 className="text-4xl sm:text-6xl font-extrabold text-ink tracking-tight leading-tight">
-            See exactly how far
-            <br />
-            <span className="text-brand-500">each department has come</span>
-          </h1>
-          <p className="mt-6 text-lg text-muted max-w-2xl mx-auto">
+      <HeroGeometric
+        badge="Built for the Browefixit team"
+        title1="See exactly how far"
+        title2="each department has come"
+        description={
+          <>
             A Trello-style task board for your team. Submit tasks, assign them
             across departments, and track progress in real time — from
             &quot;backlog&quot; to &quot;done&quot;.
-          </p>
-          <div className="mt-8 flex items-center justify-center gap-3">
+          </>
+        }
+        actions={
+          <>
             <Link href={user ? "/app" : "/signup"}>
               <Button size="lg">
                 {user ? "Open dashboard" : "Start free →"}
@@ -69,22 +68,26 @@ export default async function LandingPage() {
             </Link>
             {!user && (
               <Link href="/login">
-                <Button variant="outline" size="lg">
+                <Button
+                  variant="outline"
+                  size="lg"
+                  className="!border-brand-500/35 !bg-black/40 !text-white hover:!bg-brand-500/10"
+                >
                   Sign in
                 </Button>
               </Link>
             )}
-          </div>
-        </div>
-      </section>
+          </>
+        }
+      />
 
       {/* Features */}
       <section className="mx-auto max-w-6xl px-4 sm:px-6 py-20">
         <div className="text-center mb-14">
-          <h2 className="text-3xl font-bold text-ink">
+          <h2 className="text-3xl font-bold text-white">
             Everything your team needs
           </h2>
-          <p className="mt-3 text-muted">
+          <p className="mt-3 text-white/60">
             Organized work, clear progress, zero confusion.
           </p>
         </div>
@@ -123,13 +126,13 @@ export default async function LandingPage() {
           ].map((f) => (
             <div
               key={f.title}
-              className="rounded-xl border border-line bg-white p-6 hover:shadow-md transition-shadow"
+              className="rounded-xl border border-white/10 bg-white/[0.04] p-6 transition-colors hover:border-brand-500/45 hover:bg-brand-500/[0.06]"
             >
-              <div className="h-11 w-11 rounded-lg bg-brand-50 flex items-center justify-center text-xl mb-4">
+              <div className="h-11 w-11 rounded-lg bg-brand-500/12 flex items-center justify-center text-xl mb-4">
                 {f.icon}
               </div>
-              <h3 className="font-semibold text-ink">{f.title}</h3>
-              <p className="mt-2 text-sm text-muted">{f.desc}</p>
+              <h3 className="font-semibold text-white">{f.title}</h3>
+              <p className="mt-2 text-sm text-white/60">{f.desc}</p>
             </div>
           ))}
         </div>
@@ -137,9 +140,9 @@ export default async function LandingPage() {
 
       {/* CTA */}
       <section className="mx-auto max-w-6xl px-4 sm:px-6 pb-24">
-        <div className="rounded-2xl bg-ink p-10 sm:p-14 text-center text-paper">
+        <div className="rounded-2xl border border-brand-500/25 bg-[radial-gradient(circle_at_50%_0%,rgba(255,77,31,0.18),rgba(255,255,255,0.04)_42%,rgba(255,255,255,0.02)_100%)] p-10 sm:p-14 text-center text-white">
           <h2 className="text-3xl font-bold">Ready to organize your team?</h2>
-          <p className="mt-3 text-paper/70 max-w-xl mx-auto">
+          <p className="mt-3 text-white/65 max-w-xl mx-auto">
             Create an account, set up your departments, and start tracking
             work today.
           </p>
@@ -157,8 +160,8 @@ export default async function LandingPage() {
       </section>
 
       {/* Footer */}
-      <footer className="border-t border-line py-8">
-        <div className="mx-auto max-w-6xl px-4 sm:px-6 text-center text-sm text-muted">
+      <footer className="border-t border-white/10 py-8">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6 text-center text-sm text-white/50">
           © {new Date().getFullYear()} Browefixit Tasks. For internal team use.
         </div>
       </footer>

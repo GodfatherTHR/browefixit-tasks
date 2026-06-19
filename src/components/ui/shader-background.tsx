@@ -2,7 +2,11 @@
 
 import React, { useEffect, useRef } from 'react';
 
-const ShaderBackground = () => {
+interface ShaderBackgroundProps {
+  className?: string;
+}
+
+const ShaderBackground = ({ className }: ShaderBackgroundProps) => {
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
   // Vertex shader source code
@@ -13,7 +17,7 @@ const ShaderBackground = () => {
     }
   `;
 
-  // Fragment shader source code
+  // Fragment shader source code — orange / brand color palette
   const fsSource = `
     precision highp float;
     uniform vec2 iResolution;
@@ -28,7 +32,7 @@ const ShaderBackground = () => {
     const float minorLineFrequency = 1.0;
     const vec4 gridColor = vec4(0.5);
     const float scale = 5.0;
-    const vec4 lineColor = vec4(0.4, 0.2, 0.8, 1.0);
+    const vec4 lineColor = vec4(1.0, 0.3, 0.12, 1.0);
     const float minLineWidth = 0.01;
     const float maxLineWidth = 0.2;
     const float lineSpeed = 1.0 * overallSpeed;
@@ -79,8 +83,8 @@ const ShaderBackground = () => {
       space.x += random(space.y * warpFrequency + iTime * warpSpeed + 2.0) * warpAmplitude * horizontalFade;
 
       vec4 lines = vec4(0.0);
-      vec4 bgColor1 = vec4(0.1, 0.1, 0.3, 1.0);
-      vec4 bgColor2 = vec4(0.3, 0.1, 0.5, 1.0);
+      vec4 bgColor1 = vec4(0.12, 0.04, 0.02, 1.0);
+      vec4 bgColor2 = vec4(0.22, 0.08, 0.02, 1.0);
 
       for(int l = 0; l < linesPerGroup; l++) {
         float normalizedLineIndex = float(l) / float(linesPerGroup);
@@ -181,15 +185,22 @@ const ShaderBackground = () => {
     };
 
     const resizeCanvas = () => {
-      canvas.width = window.innerWidth;
-      canvas.height = window.innerHeight;
+      const parent = canvas.parentElement;
+      if (parent) {
+        canvas.width = parent.clientWidth;
+        canvas.height = parent.clientHeight;
+      } else {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+      }
       gl.viewport(0, 0, canvas.width, canvas.height);
     };
 
     window.addEventListener('resize', resizeCanvas);
     resizeCanvas();
 
-    let startTime = Date.now();
+    let animationId: number;
+    const startTime = Date.now();
     const render = () => {
       const currentTime = (Date.now() - startTime) / 1000;
 
@@ -213,18 +224,22 @@ const ShaderBackground = () => {
       gl.enableVertexAttribArray(programInfo.attribLocations.vertexPosition);
 
       gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
-      requestAnimationFrame(render);
+      animationId = requestAnimationFrame(render);
     };
 
-    requestAnimationFrame(render);
+    animationId = requestAnimationFrame(render);
 
     return () => {
       window.removeEventListener('resize', resizeCanvas);
+      cancelAnimationFrame(animationId);
     };
   }, []);
 
   return (
-    <canvas ref={canvasRef} className="fixed top-0 left-0 w-full h-full -z-10" />
+    <canvas
+      ref={canvasRef}
+      className={className ?? "absolute inset-0 w-full h-full"}
+    />
   );
 };
 

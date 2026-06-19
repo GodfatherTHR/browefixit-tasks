@@ -16,8 +16,12 @@ body {
   margin: 0;
   font-family: var(--font-inter);
   -webkit-font-smoothing: antialiased;
-  background-color: #fafaf7;
-  color: #0a0a0a;
+  background-color: #030303;
+  color: #ffffff;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 /* Custom scrollbar */
@@ -29,16 +33,106 @@ body {
   background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-  background: #e5e5e0;
+  background: #ff4d1f;
   border-radius: 4px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #6b6b6b;
+  background: #ff8360;
+}
+
+.liquid-glass-button {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-color: rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(18px) saturate(165%);
+  box-shadow:
+    inset 1px 1px 1px rgba(255, 255, 255, 0.32),
+    inset -1px -1px 1px rgba(255, 255, 255, 0.08),
+    0 10px 30px rgba(255, 77, 31, 0.18),
+    0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+.liquid-glass-button::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.24), transparent 34%),
+    radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.25), transparent 38%);
+  opacity: 0.9;
+}
+
+.liquid-glass-button::after {
+  content: "";
+  position: absolute;
+  inset: 1px;
+  z-index: -1;
+  border-radius: inherit;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.10), rgba(255, 255, 255, 0.02));
+  filter: blur(0.2px);
+}
+
+.glass-card,
+.glass-panel {
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.105), rgba(255, 255, 255, 0.035)),
+    radial-gradient(circle at 0% 0%, rgba(255, 77, 31, 0.13), transparent 34%);
+  color: #ffffff;
+  backdrop-filter: blur(22px) saturate(150%);
+  box-shadow:
+    inset 1px 1px 0 rgba(255, 255, 255, 0.16),
+    inset -1px -1px 0 rgba(255, 255, 255, 0.04),
+    0 22px 70px rgba(0, 0, 0, 0.34);
+}
+
+.glass-panel {
+  background:
+    linear-gradient(145deg, rgba(3, 3, 3, 0.72), rgba(255, 255, 255, 0.045)),
+    radial-gradient(circle at 20% 0%, rgba(255, 77, 31, 0.16), transparent 36%);
+}
+
+.glass-app-bg {
+  background:
+    radial-gradient(circle at 18% 10%, rgba(255, 77, 31, 0.18), transparent 28%),
+    radial-gradient(circle at 86% 18%, rgba(255, 255, 255, 0.10), transparent 24%),
+    radial-gradient(circle at 50% 100%, rgba(255, 77, 31, 0.12), transparent 30%),
+    #030303;
+}
+
+.app-glass-shell .text-ink {
+  color: rgba(255, 255, 255, 0.94);
+}
+
+.app-glass-shell .text-muted {
+  color: rgba(255, 255, 255, 0.58);
+}
+
+.app-glass-shell .border-line {
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+.app-glass-shell .bg-white,
+.app-glass-shell .bg-paper {
+  background-color: rgba(255, 255, 255, 0.055);
+}
+
+.app-glass-shell .divide-line > :not([hidden]) ~ :not([hidden]) {
+  border-color: rgba(255, 255, 255, 0.10);
+}
+
+.app-glass-shell input,
+.app-glass-shell textarea,
+.app-glass-shell select {
+  color: #ffffff;
 }
 
 /* Drag-over highlight for cards / lists */
 .drag-over {
-  background-color: #fff5f0 !important;
+  background-color: rgba(255, 77, 31, 0.16) !important;
   outline: 2px dashed #ff4d1f;
   outline-offset: -2px;
 }
@@ -50,4 +144,104 @@ body {
 /* Smooth board scroll */
 .board-scroll {
   scrollbar-width: thin;
+  scroll-behavior: smooth;
+}
+
+/* ────────────────────────────────────────────────────
+   Sign-in page entrance animations
+   ──────────────────────────────────────────────────── */
+
+@keyframes fadeSlideIn {
+  to {
+    opacity: 1;
+    filter: blur(0px);
+    transform: translateY(0px);
+  }
+}
+
+@keyframes slideRightIn {
+  to {
+    opacity: 1;
+    filter: blur(0px);
+    transform: translateX(0px);
+  }
+}
+
+@keyframes testimonialIn {
+  to {
+    opacity: 1;
+    filter: blur(0px);
+    transform: translateY(0px) scale(1);
+  }
+}
+
+/* Base animation states */
+.animate-element {
+  opacity: 0;
+  filter: blur(6px);
+  transform: translateY(16px);
+  animation: fadeSlideIn 0.7s ease-out forwards;
+}
+
+.animate-slide-right {
+  opacity: 0;
+  filter: blur(8px);
+  transform: translateX(40px);
+  animation: slideRightIn 0.9s ease-out forwards;
+}
+
+.animate-testimonial {
+  opacity: 0;
+  filter: blur(6px);
+  transform: translateY(20px) scale(0.95);
+  animation: testimonialIn 0.7s ease-out forwards;
+}
+
+/* Staggered delay classes */
+.animate-delay-50  { animation-delay: 50ms; }
+.animate-delay-100 { animation-delay: 100ms; }
+.animate-delay-200 { animation-delay: 200ms; }
+.animate-delay-300 { animation-delay: 300ms; }
+.animate-delay-400 { animation-delay: 400ms; }
+.animate-delay-500 { animation-delay: 500ms; }
+.animate-delay-600 { animation-delay: 600ms; }
+.animate-delay-700 { animation-delay: 700ms; }
+.animate-delay-800 { animation-delay: 800ms; }
+.animate-delay-900 { animation-delay: 900ms; }
+.animate-delay-1000 { animation-delay: 1000ms; }
+.animate-delay-1200 { animation-delay: 1200ms; }
+.animate-delay-1400 { animation-delay: 1400ms; }
+
+/* Custom checkbox for sign-in */
+.signin-checkbox {
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border: 1.5px solid rgba(255, 255, 255, 0.2);
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.05);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  position: relative;
+}
+
+.signin-checkbox:checked {
+  background: #ff4d1f;
+  border-color: #ff4d1f;
+}
+
+.signin-checkbox:checked::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 5px;
+  width: 5px;
+  height: 9px;
+  border: solid white;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+.signin-checkbox:hover {
+  border-color: rgba(255, 77, 31, 0.5);
 }
