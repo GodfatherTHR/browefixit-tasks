@@ -9,7 +9,7 @@ import { DepartmentProgress } from "@/lib/types";
 
 export default async function DepartmentsPage() {
   const { isAdmin } = await getAppContext();
-  const supabase = createClient();
+  const supabase = await createClient();
 
   const { data: progressRows } = await supabase
     .from("v_department_progress")
@@ -32,8 +32,8 @@ export default async function DepartmentsPage() {
     <div className="p-6 lg:p-8 max-w-7xl mx-auto">
       <div className="flex items-center justify-between mb-8">
         <div>
-          <h1 className="text-2xl font-bold text-slate-900">Departments</h1>
-          <p className="text-slate-500 mt-1">
+          <h1 className="text-2xl font-bold text-ink">Departments</h1>
+          <p className="text-muted mt-1">
             Manage departments and track their progress.
           </p>
         </div>
@@ -43,10 +43,10 @@ export default async function DepartmentsPage() {
       {departments.length === 0 ? (
         <Card className="p-16 text-center">
           <div className="text-5xl mb-4">🏢</div>
-          <h3 className="text-lg font-semibold text-slate-900">
+          <h3 className="text-lg font-semibold text-ink">
             No departments yet
           </h3>
-          <p className="text-sm text-slate-500 mt-1 max-w-sm mx-auto">
+          <p className="text-sm text-muted mt-1 max-w-sm mx-auto">
             Departments group your boards and team members. Create your first
             one to get started.
           </p>
@@ -71,14 +71,14 @@ export default async function DepartmentsPage() {
                   >
                     {dept.department_name.charAt(0).toUpperCase()}
                   </div>
-                  <span className="text-3xl font-bold text-slate-900">
+                  <span className="text-3xl font-bold text-ink">
                     {dept.progress_percentage}%
                   </span>
                 </div>
-                <h3 className="font-semibold text-slate-900 text-lg">
+                <h3 className="font-semibold text-ink text-lg">
                   {dept.department_name}
                 </h3>
-                <p className="text-sm text-slate-500 mb-4">
+                <p className="text-sm text-muted mb-4">
                   {countMap[dept.department_id] || 0} member
                   {(countMap[dept.department_id] || 0) !== 1 ? "s" : ""}
                 </p>

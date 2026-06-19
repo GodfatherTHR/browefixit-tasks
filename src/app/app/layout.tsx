@@ -1,14 +1,18 @@
 import { redirect } from "next/navigation";
+import dynamic from "next/dynamic";
 import { createClient } from "@/lib/supabase/server";
-import { Sidebar } from "@/components/app/Sidebar";
 import { Department } from "@/lib/types";
+
+const Sidebar = dynamic(
+  () => import("@/components/app/Sidebar").then((m) => m.Sidebar)
+);
 
 export default async function AppLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
-  const supabase = createClient();
+  const supabase = await createClient();
   const {
     data: { user },
   } = await supabase.auth.getUser();
@@ -35,7 +39,7 @@ export default async function AppLayout({
     [];
 
   return (
-    <div className="flex min-h-screen bg-slate-50">
+    <div className="flex min-h-screen bg-paper">
       <Sidebar
         profile={profile}
         departments={departments}

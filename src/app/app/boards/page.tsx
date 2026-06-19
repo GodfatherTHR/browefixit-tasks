@@ -1,11 +1,15 @@
 import Link from "next/link";
+import dynamic from "next/dynamic";
 import { createClient } from "@/lib/supabase/server";
 import { getAppContext } from "@/lib/auth";
 import { Card } from "@/components/ui/Card";
-import { BoardView } from "@/components/app/BoardView";
-import { CreateBoardDialog } from "@/components/app/CreateBoardDialog";
 import { EmptyState } from "@/components/ui/EmptyState";
+
 import { timeAgo } from "@/lib/utils";
+
+const BoardView = dynamic(
+  () => import("@/components/app/BoardView").then((m) => m.BoardView)
+);
 
 export default async function BoardsPage({
   searchParams,
@@ -13,7 +17,7 @@ export default async function BoardsPage({
   searchParams: { board?: string; task?: string };
 }) {
   const { profile, departments, isAdmin } = await getAppContext();
-  const supabase = createClient();
+  const supabase = await createClient();
 
   // All boards the user can access (their departments' boards)
   const deptIds = departments.map((d) => d.departments!.id);
@@ -46,8 +50,8 @@ export default async function BoardsPage({
     <div className="p-6 lg:p-8 max-w-7xl mx-auto">
       <div className="flex items-center justify-between mb-6">
         <div>
-          <h1 className="text-2xl font-bold text-slate-900">Boards</h1>
-          <p className="text-slate-500 mt-1">
+          <h1 className="text-2xl font-bold text-ink">Boards</h1>
+          <p className="text-muted mt-1">
             Manage tasks on your team&apos;s boards.
           </p>
         </div>
@@ -64,8 +68,8 @@ export default async function BoardsPage({
                 href={`/app/boards?board=${board.id}`}
                 className={`flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium whitespace-nowrap transition-colors ${
                   active
-                    ? "bg-brand-600 text-white"
-                    : "bg-white border border-slate-200 text-slate-700 hover:bg-slate-50"
+                    ? "bg-brand-500 text-white"
+                    : "bg-white border border-line text-ink/80 hover:bg-brand-50"
                 }`}
               >
                 <span
@@ -99,7 +103,7 @@ export default async function BoardsPage({
             action={
               isAdmin ? (
                 <Link href="/app/departments">
-                  <button className="h-10 px-4 rounded-lg bg-brand-600 text-white text-sm font-medium hover:bg-brand-700">
+                  <button className="h-10 px-4 rounded-lg bg-brand-500 text-white text-sm font-medium hover:bg-brand-600">
                     Go to departments
                   </button>
                 </Link>

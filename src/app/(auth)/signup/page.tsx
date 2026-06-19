@@ -17,25 +17,25 @@ function SignupForm() {
         <div className="h-9 w-9 rounded-lg bg-brand-600 flex items-center justify-center text-white font-bold">
           B
         </div>
-        <span className="text-xl font-bold text-slate-900">Browefixit Tasks</span>
+        <span className="text-xl font-bold text-ink">Browefixit Tasks</span>
       </div>
 
       <div className="space-y-2">
-        <h2 className="text-2xl font-bold text-slate-900">Create your account</h2>
-        <p className="text-slate-500">
+        <h2 className="text-2xl font-bold text-ink">Create your account</h2>
+        <p className="text-muted">
           Join your team on Browefixit Tasks.
         </p>
       </div>
 
       {error && (
-        <div className="bg-red-50 border border-red-200 text-red-700 text-sm rounded-lg p-3">
+        <div className="bg-red-600/10 border border-red-600/20 text-red-600 text-sm rounded-lg p-3">
           {error}
         </div>
       )}
 
       <form action={signUp} className="space-y-5">
         <div className="space-y-1.5">
-          <label className="text-sm font-medium text-slate-700">Full name</label>
+          <label className="text-sm font-medium text-ink/80">Full name</label>
           <Input
             type="text"
             name="fullName"
@@ -45,7 +45,7 @@ function SignupForm() {
           />
         </div>
         <div className="space-y-1.5">
-          <label className="text-sm font-medium text-slate-700">Email</label>
+          <label className="text-sm font-medium text-ink/80">Email</label>
           <Input
             type="email"
             name="email"
@@ -55,7 +55,7 @@ function SignupForm() {
           />
         </div>
         <div className="space-y-1.5">
-          <label className="text-sm font-medium text-slate-700">Password</label>
+          <label className="text-sm font-medium text-ink/80">Password</label>
           <Input
             type="password"
             name="password"
@@ -64,7 +64,7 @@ function SignupForm() {
             autoComplete="new-password"
             minLength={6}
           />
-          <p className="text-xs text-slate-400">
+          <p className="text-xs text-muted">
             Must be at least 6 characters.
           </p>
         </div>
@@ -74,11 +74,11 @@ function SignupForm() {
         </Button>
       </form>
 
-      <p className="text-center text-sm text-slate-500">
+      <p className="text-center text-sm text-muted">
         Already have an account?{" "}
         <Link
           href="/login"
-          className="text-brand-600 font-medium hover:underline"
+          className="text-brand-500 font-medium hover:underline"
         >
           Sign in
         </Link>
@@ -89,7 +89,7 @@ function SignupForm() {
 
 export default function SignupPage() {
   return (
-    <Suspense fallback={<div className="text-slate-400">Loading...</div>}>
+    <Suspense fallback={<div className="text-muted">Loading...</div>}>
       <SignupForm />
     </Suspense>
   );

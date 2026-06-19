@@ -27,7 +27,7 @@ export function TaskCard({
   return (
     <div
       onClick={onClick}
-      className="bg-white rounded-lg p-3 shadow-sm border border-slate-200 hover:border-brand-300 hover:shadow-md transition-all cursor-pointer group"
+      className="bg-white rounded-lg p-3 shadow-sm border border-line hover:border-brand-500 hover:shadow-md transition-all cursor-pointer group"
     >
       {/* Title row */}
       <div className="flex items-start gap-2">
@@ -37,7 +37,7 @@ export function TaskCard({
           className={`mt-0.5 h-5 w-5 rounded-full border-2 flex-shrink-0 flex items-center justify-center transition-colors ${
             task.is_completed
               ? "border-emerald-500 bg-emerald-500"
-              : "border-slate-300 hover:border-brand-500 hover:bg-brand-50"
+              : "border-line hover:border-brand-500 hover:bg-brand-50"
           }`}
           title={task.is_completed ? "Mark as incomplete" : "Mark as complete"}
         >
@@ -51,8 +51,8 @@ export function TaskCard({
         <p
           className={`text-sm leading-snug flex-1 ${
             task.is_completed
-              ? "line-through text-slate-400"
-              : "text-slate-900 font-medium"
+              ? "line-through text-muted"
+              : "text-ink font-medium"
           }`}
         >
           {task.title}
@@ -83,7 +83,7 @@ export function TaskCard({
           {task.due_date && (
             <span
               className={`inline-flex items-center gap-1 text-xs ${
-                overdue ? "text-red-600 font-medium" : "text-slate-500"
+                overdue ? "text-red-600 font-medium" : "text-muted"
               }`}
             >
               <svg className="h-3 w-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
@@ -97,7 +97,7 @@ export function TaskCard({
           )}
 
           {checklistTotal > 0 && (
-            <span className="inline-flex items-center gap-1 text-xs text-slate-500">
+            <span className="inline-flex items-center gap-1 text-xs text-muted">
               <svg className="h-3 w-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                 <polyline points="9 11 12 14 22 4" />
                 <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" />

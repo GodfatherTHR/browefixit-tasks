@@ -38,18 +38,18 @@ export function CreateBoardDialog({ departmentId }: { departmentId: string }) {
         <ModalHeader title="Create board" onClose={() => setOpen(false)} />
         <form action={handleSubmit} className="p-5 space-y-4">
           {error && (
-            <div className="bg-red-50 border border-red-200 text-red-700 text-sm rounded-lg p-3">
+            <div className="bg-red-600/10 border border-red-600/20 text-red-600 text-sm rounded-lg p-3">
               {error}
             </div>
           )}
           <div className="space-y-1.5">
-            <label className="text-sm font-medium text-slate-700">
+            <label className="text-sm font-medium text-ink/80">
               Board name <span className="text-red-500">*</span>
             </label>
             <Input name="name" required placeholder="e.g. Q3 Marketing" autoFocus />
           </div>
           <div className="space-y-1.5">
-            <label className="text-sm font-medium text-slate-700">
+            <label className="text-sm font-medium text-ink/80">
               Description
             </label>
             <Textarea
@@ -58,7 +58,7 @@ export function CreateBoardDialog({ departmentId }: { departmentId: string }) {
               rows={2}
             />
           </div>
-          <p className="text-xs text-slate-400 bg-slate-50 rounded-lg p-3">
+          <p className="text-xs text-muted bg-paper rounded-lg p-3">
             ✨ Default lists (To Do, In Progress, Review, Done) will be created
             automatically.
           </p>

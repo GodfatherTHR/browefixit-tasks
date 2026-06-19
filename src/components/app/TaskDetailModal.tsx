@@ -240,7 +240,7 @@ export function TaskDetailModal({
       <ModalHeader onClose={onClose}>
         <div className="flex items-center gap-2">
           <span className={`h-2.5 w-2.5 rounded-full ${meta.dot}`} />
-          <span className="text-sm text-slate-500">{meta.label} priority</span>
+          <span className="text-sm text-muted">{meta.label} priority</span>
           {localTask.is_completed && (
             <Badge color="bg-emerald-100 text-emerald-700">Completed</Badge>
           )}
@@ -250,7 +250,7 @@ export function TaskDetailModal({
       <div className="max-h-[calc(100vh-180px)] overflow-y-auto">
         <div className="grid lg:grid-cols-3 gap-0">
           {/* Main content */}
-          <div className="lg:col-span-2 p-6 space-y-6 border-r border-slate-100">
+          <div className="lg:col-span-2 p-6 space-y-6 border-r border-line">
             {/* Title */}
             {editing ? (
               <Input
@@ -260,7 +260,7 @@ export function TaskDetailModal({
               />
             ) : (
               <h2
-                className="text-xl font-bold text-slate-900 cursor-text"
+                className="text-xl font-bold text-ink cursor-text"
                 onClick={() => setEditing(true)}
               >
                 {localTask.title}
@@ -269,7 +269,7 @@ export function TaskDetailModal({
 
             {/* Description */}
             <div>
-              <label className="text-xs font-semibold text-slate-500 uppercase tracking-wide">
+              <label className="text-xs font-semibold text-muted uppercase tracking-wide">
                 Description
               </label>
               {editing ? (
@@ -282,11 +282,11 @@ export function TaskDetailModal({
                 />
               ) : (
                 <p
-                  className="mt-1.5 text-sm text-slate-700 whitespace-pre-wrap cursor-text min-h-[24px]"
+                  className="mt-1.5 text-sm text-ink/80 whitespace-pre-wrap cursor-text min-h-[24px]"
                   onClick={() => setEditing(true)}
                 >
                   {localTask.description || (
-                    <span className="text-slate-400 italic">
+                    <span className="text-muted italic">
                       Add a more detailed description...
                     </span>
                   )}
@@ -296,10 +296,10 @@ export function TaskDetailModal({
 
             {/* Checklist */}
             <div>
-              <label className="text-xs font-semibold text-slate-500 uppercase tracking-wide">
+              <label className="text-xs font-semibold text-muted uppercase tracking-wide">
                 Checklist{" "}
                 {checklistTotal > 0 && (
-                  <span className="text-slate-400">
+                  <span className="text-muted">
                     ({checklistDone}/{checklistTotal})
                   </span>
                 )}
@@ -317,20 +317,20 @@ export function TaskDetailModal({
                         onChange={(e) =>
                           handleToggleChecklist(item.id, e.target.checked)
                         }
-                        className="h-4 w-4 rounded border-slate-300 text-brand-600 focus:ring-brand-500"
+                        className="h-4 w-4 rounded border-line text-brand-500 focus:ring-brand-500"
                       />
                       <span
                         className={`text-sm flex-1 ${
                           item.is_completed
-                            ? "line-through text-slate-400"
-                            : "text-slate-700"
+                            ? "line-through text-muted"
+                            : "text-ink/80"
                         }`}
                       >
                         {item.content}
                       </span>
                       <button
                         onClick={() => handleDeleteChecklist(item.id)}
-                        className="opacity-0 group-hover:opacity-100 text-slate-400 hover:text-red-500 text-xs"
+                        className="opacity-0 group-hover:opacity-100 text-muted hover:text-red-500 text-xs"
                       >
                         ✕
                       </button>
@@ -353,7 +353,7 @@ export function TaskDetailModal({
 
             {/* Comments */}
             <div>
-              <label className="text-xs font-semibold text-slate-500 uppercase tracking-wide">
+              <label className="text-xs font-semibold text-muted uppercase tracking-wide">
                 Comments ({localTask.comments?.length || 0})
               </label>
               <div className="mt-3 space-y-4">
@@ -364,16 +364,16 @@ export function TaskDetailModal({
                       src={c.profiles?.avatar_url}
                       size="sm"
                     />
-                    <div className="flex-1 bg-slate-50 rounded-lg p-3">
+                    <div className="flex-1 bg-paper rounded-lg p-3">
                       <div className="flex items-center gap-2">
-                        <span className="text-sm font-medium text-slate-900">
+                        <span className="text-sm font-medium text-ink">
                           {c.profiles?.full_name || "Someone"}
                         </span>
-                        <span className="text-xs text-slate-400">
+                        <span className="text-xs text-muted">
                           {timeAgo(c.created_at)}
                         </span>
                       </div>
-                      <p className="text-sm text-slate-700 mt-1 whitespace-pre-wrap">
+                      <p className="text-sm text-ink/80 mt-1 whitespace-pre-wrap">
                         {c.content}
                       </p>
                     </div>
@@ -396,7 +396,7 @@ export function TaskDetailModal({
           </div>
 
           {/* Sidebar */}
-          <div className="p-6 space-y-5 bg-slate-50/50">
+          <div className="p-6 space-y-5 bg-paper/50">
             {editing && (
               <Button onClick={handleSave} loading={saving} className="w-full">
                 Save changes
@@ -405,7 +405,7 @@ export function TaskDetailModal({
 
             {/* Priority */}
             <div>
-              <label className="text-xs font-semibold text-slate-500 uppercase tracking-wide">
+              <label className="text-xs font-semibold text-muted uppercase tracking-wide">
                 Priority
               </label>
               {editing ? (
@@ -430,7 +430,7 @@ export function TaskDetailModal({
 
             {/* Assignee */}
             <div>
-              <label className="text-xs font-semibold text-slate-500 uppercase tracking-wide">
+              <label className="text-xs font-semibold text-muted uppercase tracking-wide">
                 Assigned to
               </label>
               {editing ? (
@@ -455,12 +455,12 @@ export function TaskDetailModal({
                         src={assignedMember.avatar_url}
                         size="sm"
                       />
-                      <span className="text-sm text-slate-700">
+                      <span className="text-sm text-ink/80">
                         {assignedMember.full_name}
                       </span>
                     </>
                   ) : (
-                    <span className="text-sm text-slate-400 italic">
+                    <span className="text-sm text-muted italic">
                       Unassigned
                     </span>
                   )}
@@ -470,7 +470,7 @@ export function TaskDetailModal({
 
             {/* Due date */}
             <div>
-              <label className="text-xs font-semibold text-slate-500 uppercase tracking-wide">
+              <label className="text-xs font-semibold text-muted uppercase tracking-wide">
                 Due date
               </label>
               {editing ? (
@@ -483,7 +483,7 @@ export function TaskDetailModal({
               ) : (
                 <p
                   className={`mt-1.5 text-sm ${
-                    overdue ? "text-red-600 font-medium" : "text-slate-700"
+                    overdue ? "text-red-600 font-medium" : "text-ink/80"
                   }`}
                 >
                   {localTask.due_date ? formatDate(localTask.due_date) : "—"}
@@ -508,7 +508,7 @@ export function TaskDetailModal({
               size="sm"
               className={`w-full ${
                 localTask.is_completed
-                  ? "bg-slate-200 text-slate-700 hover:bg-slate-300"
+                  ? "bg-line/60 text-ink/80 hover:bg-line"
                   : "bg-emerald-600 text-white hover:bg-emerald-700"
               }`}
               onClick={handleToggleComplete}
@@ -533,8 +533,8 @@ export function TaskDetailModal({
 
             {/* Completed time */}
             {localTask.is_completed && localTask.completed_at && (
-              <div className="bg-emerald-50 border border-emerald-200 rounded-lg p-3">
-                <div className="flex items-center gap-2 text-emerald-700">
+              <div className="bg-green-600/10 border border-green-600/20 rounded-lg p-3">
+                <div className="flex items-center gap-2 text-green-600">
                   <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                     <circle cx="12" cy="12" r="10" />
                     <polyline points="12 6 12 12 16 14" />
@@ -549,13 +549,13 @@ export function TaskDetailModal({
               </div>
             )}
 
-            <hr className="border-slate-200" />
+            <hr className="border-line" />
 
             <div>
-              <label className="text-xs font-semibold text-slate-500 uppercase tracking-wide">
+              <label className="text-xs font-semibold text-muted uppercase tracking-wide">
                 Created
               </label>
-              <p className="mt-1 text-sm text-slate-600">
+              <p className="mt-1 text-sm text-muted">
                 {formatDate(localTask.created_at)}
               </p>
             </div>

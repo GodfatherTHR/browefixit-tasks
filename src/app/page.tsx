@@ -3,21 +3,21 @@ import { createClient } from "@/lib/supabase/server";
 import { Button } from "@/components/ui/Button";
 
 export default async function LandingPage() {
-  const supabase = createClient();
+  const supabase = await createClient();
   const {
     data: { user },
   } = await supabase.auth.getUser();
 
   return (
-    <div className="min-h-screen bg-white">
+    <div className="min-h-screen bg-paper">
       {/* Nav */}
-      <header className="sticky top-0 z-40 border-b border-slate-100 bg-white/80 backdrop-blur">
+      <header className="sticky top-0 z-40 border-b border-line bg-paper/80 backdrop-blur">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 h-16 flex items-center justify-between">
           <Link href="/" className="flex items-center gap-2">
-            <div className="h-8 w-8 rounded-lg bg-brand-600 flex items-center justify-center text-white font-bold">
+            <div className="h-8 w-8 rounded-lg bg-brand-500 flex items-center justify-center text-white font-bold">
               B
             </div>
-            <span className="text-lg font-bold text-slate-900">
+            <span className="text-lg font-bold text-ink">
               Browefixit Tasks
             </span>
           </Link>
@@ -44,18 +44,18 @@ export default async function LandingPage() {
 
       {/* Hero */}
       <section className="relative overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-b from-brand-50 to-white" />
+        <div className="absolute inset-0 bg-gradient-to-b from-brand-50 to-paper" />
         <div className="relative mx-auto max-w-6xl px-4 sm:px-6 pt-20 pb-24 text-center">
           <div className="inline-flex items-center gap-2 rounded-full border border-brand-200 bg-brand-50 px-4 py-1.5 text-sm font-medium text-brand-700 mb-6">
             <span className="h-2 w-2 rounded-full bg-brand-500 animate-pulse" />
             Built for the Browefixit team
           </div>
-          <h1 className="text-4xl sm:text-6xl font-extrabold text-slate-900 tracking-tight leading-tight">
+          <h1 className="text-4xl sm:text-6xl font-extrabold text-ink tracking-tight leading-tight">
             See exactly how far
             <br />
-            <span className="text-brand-600">each department has come</span>
+            <span className="text-brand-500">each department has come</span>
           </h1>
-          <p className="mt-6 text-lg text-slate-600 max-w-2xl mx-auto">
+          <p className="mt-6 text-lg text-muted max-w-2xl mx-auto">
             A Trello-style task board for your team. Submit tasks, assign them
             across departments, and track progress in real time — from
             &quot;backlog&quot; to &quot;done&quot;.
@@ -80,10 +80,10 @@ export default async function LandingPage() {
       {/* Features */}
       <section className="mx-auto max-w-6xl px-4 sm:px-6 py-20">
         <div className="text-center mb-14">
-          <h2 className="text-3xl font-bold text-slate-900">
+          <h2 className="text-3xl font-bold text-ink">
             Everything your team needs
           </h2>
-          <p className="mt-3 text-slate-600">
+          <p className="mt-3 text-muted">
             Organized work, clear progress, zero confusion.
           </p>
         </div>
@@ -122,13 +122,13 @@ export default async function LandingPage() {
           ].map((f) => (
             <div
               key={f.title}
-              className="rounded-xl border border-slate-200 bg-white p-6 hover:shadow-md transition-shadow"
+              className="rounded-xl border border-line bg-white p-6 hover:shadow-md transition-shadow"
             >
               <div className="h-11 w-11 rounded-lg bg-brand-50 flex items-center justify-center text-xl mb-4">
                 {f.icon}
               </div>
-              <h3 className="font-semibold text-slate-900">{f.title}</h3>
-              <p className="mt-2 text-sm text-slate-600">{f.desc}</p>
+              <h3 className="font-semibold text-ink">{f.title}</h3>
+              <p className="mt-2 text-sm text-muted">{f.desc}</p>
             </div>
           ))}
         </div>
@@ -136,9 +136,9 @@ export default async function LandingPage() {
 
       {/* CTA */}
       <section className="mx-auto max-w-6xl px-4 sm:px-6 pb-24">
-        <div className="rounded-2xl bg-gradient-to-br from-brand-600 to-brand-800 p-10 sm:p-14 text-center text-white">
+        <div className="rounded-2xl bg-ink p-10 sm:p-14 text-center text-paper">
           <h2 className="text-3xl font-bold">Ready to organize your team?</h2>
-          <p className="mt-3 text-white/80 max-w-xl mx-auto">
+          <p className="mt-3 text-paper/70 max-w-xl mx-auto">
             Create an account, set up your departments, and start tracking
             work today.
           </p>
@@ -146,7 +146,7 @@ export default async function LandingPage() {
             <Link href={user ? "/app" : "/signup"}>
               <Button
                 size="lg"
-                className="bg-white text-brand-700 hover:bg-brand-50"
+                className="bg-brand-500 text-white hover:bg-brand-600"
               >
                 {user ? "Go to dashboard" : "Create your account"}
               </Button>
@@ -156,8 +156,8 @@ export default async function LandingPage() {
       </section>
 
       {/* Footer */}
-      <footer className="border-t border-slate-100 py-8">
-        <div className="mx-auto max-w-6xl px-4 sm:px-6 text-center text-sm text-slate-500">
+      <footer className="border-t border-line py-8">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6 text-center text-sm text-muted">
           © {new Date().getFullYear()} Browefixit Tasks. For internal team use.
         </div>
       </footer>

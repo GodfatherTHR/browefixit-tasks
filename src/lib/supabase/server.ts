@@ -1,9 +1,10 @@
+import { cache } from "react";
 import { createServerClient } from "@supabase/ssr";
 import { cookies } from "next/headers";
 
 // Server-side Supabase client — reads session from cookies
-export function createClient() {
-  const cookieStore = cookies();
+export const createClient = cache(async () => {
+  const cookieStore = await cookies();
 
   return createServerClient(
     process.env.NEXT_PUBLIC_SUPABASE_URL!,
@@ -26,4 +27,4 @@ export function createClient() {
       },
     }
   );
-}
+});

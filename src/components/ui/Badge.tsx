@@ -7,7 +7,7 @@ interface BadgeProps extends HTMLAttributes<HTMLSpanElement> {
 
 export function Badge({
   className,
-  color = "bg-slate-100 text-slate-700",
+  color = "bg-line/60 text-ink/80",
   ...props
 }: BadgeProps) {
   return (

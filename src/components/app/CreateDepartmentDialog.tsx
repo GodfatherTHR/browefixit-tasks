@@ -58,20 +58,20 @@ export function CreateDepartmentDialog() {
         <ModalHeader title="Create department" onClose={() => setOpen(false)} />
         <form action={handleSubmit} className="p-5 space-y-5">
           {error && (
-            <div className="bg-red-50 border border-red-200 text-red-700 text-sm rounded-lg p-3">
+            <div className="bg-red-600/10 border border-red-600/20 text-red-600 text-sm rounded-lg p-3">
               {error}
             </div>
           )}
 
           <div className="space-y-1.5">
-            <label className="text-sm font-medium text-slate-700">
+            <label className="text-sm font-medium text-ink/80">
               Name <span className="text-red-500">*</span>
             </label>
             <Input name="name" required placeholder="e.g. Design" autoFocus />
           </div>
 
           <div className="space-y-1.5">
-            <label className="text-sm font-medium text-slate-700">
+            <label className="text-sm font-medium text-ink/80">
               Description
             </label>
             <Textarea
@@ -82,7 +82,7 @@ export function CreateDepartmentDialog() {
           </div>
 
           <div className="space-y-2">
-            <label className="text-sm font-medium text-slate-700">Color</label>
+            <label className="text-sm font-medium text-ink/80">Color</label>
             <div className="flex flex-wrap gap-2">
               {COLORS.map((c) => (
                 <button
@@ -91,7 +91,7 @@ export function CreateDepartmentDialog() {
                   onClick={() => setColor(c)}
                   className={`h-8 w-8 rounded-lg transition-all ${
                     color === c
-                      ? "ring-2 ring-offset-2 ring-slate-900 scale-110"
+                      ? "ring-2 ring-offset-2 ring-ink scale-110"
                       : ""
                   }`}
                   style={{ backgroundColor: c }}

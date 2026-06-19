@@ -12,7 +12,7 @@ export async function createDepartment(formData: FormData) {
   const { profile, isAdmin } = await getAppContext();
   if (!isAdmin) throw new Error("Only admins can create departments");
 
-  const supabase = createClient();
+  const supabase = await createClient();
   const name = String(formData.get("name") || "").trim();
   const description = String(formData.get("description") || "").trim();
   const color = String(formData.get("color") || "#6366f1");
@@ -47,7 +47,7 @@ export async function deleteDepartment(departmentId: string) {
   const { isAdmin } = await getAppContext();
   if (!isAdmin) throw new Error("Only admins can delete departments");
 
-  const supabase = createClient();
+  const supabase = await createClient();
   const { error } = await supabase
     .from("departments")
     .delete()
@@ -70,7 +70,7 @@ export async function addDepartmentMember(formData: FormData) {
 
   if (!email) throw new Error("Email is required");
 
-  const supabase = createClient();
+  const supabase = await createClient();
 
   // Only admin OR department manager can add members
   if (!isAdmin) {
@@ -117,7 +117,7 @@ export async function removeDepartmentMember(
   userId: string
 ) {
   const { profile, isAdmin } = await getAppContext();
-  const supabase = createClient();
+  const supabase = await createClient();
 
   if (!isAdmin) {
     const { data: membership } = await supabase
@@ -147,7 +147,7 @@ export async function removeDepartmentMember(
 // =====================================================================
 
 export async function createBoard(formData: FormData) {
-  const supabase = createClient();
+  const supabase = await createClient();
   const { profile } = await getAppContext();
 
   const name = String(formData.get("name") || "").trim();
@@ -189,7 +189,7 @@ export async function createBoard(formData: FormData) {
 }
 
 export async function createList(boardId: string, name: string) {
-  const supabase = createClient();
+  const supabase = await createClient();
   if (!name.trim()) throw new Error("List name is required");
 
   // Get current max position
@@ -218,7 +218,7 @@ export async function createList(boardId: string, name: string) {
 // =====================================================================
 
 export async function createTask(formData: FormData) {
-  const supabase = createClient();
+  const supabase = await createClient();
   const { profile } = await getAppContext();
 
   const listId = String(formData.get("list_id"));
@@ -277,7 +277,7 @@ export async function createTask(formData: FormData) {
 }
 
 export async function updateTask(formData: FormData) {
-  const supabase = createClient();
+  const supabase = await createClient();
   const { profile } = await getAppContext();
 
   const taskId = String(formData.get("task_id"));
@@ -311,7 +311,7 @@ export async function updateTask(formData: FormData) {
 }
 
 export async function moveTask(taskId: string, targetListId: string) {
-  const supabase = createClient();
+  const supabase = await createClient();
   const { profile } = await getAppContext();
 
   // Get target list to know if it's a done list
@@ -355,7 +355,7 @@ export async function moveTask(taskId: string, targetListId: string) {
 }
 
 export async function deleteTask(taskId: string) {
-  const supabase = createClient();
+  const supabase = await createClient();
   const { profile } = await getAppContext();
 
   const { error } = await supabase.from("tasks").delete().eq("id", taskId);
@@ -375,7 +375,7 @@ export async function deleteTask(taskId: string) {
 // =====================================================================
 
 export async function addComment(formData: FormData) {
-  const supabase = createClient();
+  const supabase = await createClient();
   const { profile } = await getAppContext();
 
   const taskId = String(formData.get("task_id"));
@@ -405,7 +405,7 @@ export async function addComment(formData: FormData) {
 // =====================================================================
 
 export async function addChecklistItem(taskId: string, content: string) {
-  const supabase = createClient();
+  const supabase = await createClient();
   if (!content.trim()) throw new Error("Content required");
 
   const { data: existing } = await supabase
@@ -427,7 +427,7 @@ export async function addChecklistItem(taskId: string, content: string) {
 }
 
 export async function toggleChecklistItem(itemId: string, checked: boolean) {
-  const supabase = createClient();
+  const supabase = await createClient();
   const { error } = await supabase
     .from("checklist_items")
     .update({ is_completed: checked })
@@ -437,7 +437,7 @@ export async function toggleChecklistItem(itemId: string, checked: boolean) {
 }
 
 export async function deleteChecklistItem(itemId: string) {
-  const supabase = createClient();
+  const supabase = await createClient();
   const { error } = await supabase
     .from("checklist_items")
     .delete()

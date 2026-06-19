@@ -16,8 +16,8 @@ body {
   margin: 0;
   font-family: var(--font-inter);
   -webkit-font-smoothing: antialiased;
-  background-color: #f8fafc;
-  color: #0f172a;
+  background-color: #fafaf7;
+  color: #0a0a0a;
 }
 
 /* Custom scrollbar */
@@ -29,17 +29,17 @@ body {
   background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-  background: #cbd5e1;
+  background: #e5e5e0;
   border-radius: 4px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #94a3b8;
+  background: #6b6b6b;
 }
 
 /* Drag-over highlight for cards / lists */
 .drag-over {
-  background-color: #eef2ff !important;
-  outline: 2px dashed #6366f1;
+  background-color: #fff5f0 !important;
+  outline: 2px dashed #ff4d1f;
   outline-offset: -2px;
 }
 

@@ -10,7 +10,7 @@ export default function AuthLayout({
       {/* Split-screen auth: left brand, right form */}
       <div className="flex-1 grid lg:grid-cols-2">
         {/* Brand side */}
-        <div className="hidden lg:flex flex-col justify-between bg-gradient-to-br from-brand-600 via-brand-700 to-brand-900 p-12 text-white">
+        <div className="hidden lg:flex flex-col justify-between bg-ink p-12 text-paper">
           <Link href="/" className="flex items-center gap-2 w-fit">
             <div className="h-9 w-9 rounded-lg bg-white/20 backdrop-blur flex items-center justify-center font-bold">
               B
@@ -49,7 +49,7 @@ export default function AuthLayout({
         </div>
 
         {/* Form side */}
-        <div className="flex items-center justify-center p-6 sm:p-12 bg-slate-50">
+        <div className="flex items-center justify-center p-6 sm:p-12 bg-paper">
           <div className="w-full max-w-md">{children}</div>
         </div>
       </div>

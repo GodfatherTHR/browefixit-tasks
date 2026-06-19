@@ -8,7 +8,7 @@ import { createClient } from "@/lib/supabase/server";
 // SIGN UP
 // ---------------------------------------------------------------------
 export async function signUp(formData: FormData) {
-  const supabase = createClient();
+  const supabase = await createClient();
 
   const email = String(formData.get("email") || "").trim();
   const password = String(formData.get("password") || "");
@@ -54,7 +54,7 @@ export async function signUp(formData: FormData) {
 // SIGN IN
 // ---------------------------------------------------------------------
 export async function signIn(formData: FormData) {
-  const supabase = createClient();
+  const supabase = await createClient();
 
   const email = String(formData.get("email") || "").trim();
   const password = String(formData.get("password") || "");
@@ -78,7 +78,7 @@ export async function signIn(formData: FormData) {
 // SIGN OUT
 // ---------------------------------------------------------------------
 export async function signOut() {
-  const supabase = createClient();
+  const supabase = await createClient();
   await supabase.auth.signOut();
   revalidatePath("/", "layout");
   redirect("/login");

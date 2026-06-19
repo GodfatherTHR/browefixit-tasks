@@ -17,7 +17,7 @@ export default async function DepartmentDetailPage({
   params: { id: string };
 }) {
   const { profile, isAdmin } = await getAppContext();
-  const supabase = createClient();
+  const supabase = await createClient();
 
   // Load department
   const { data: department } = await supabase
@@ -40,7 +40,7 @@ export default async function DepartmentDetailPage({
   if (!isMember && !isAdmin) {
     return (
       <div className="p-8 text-center">
-        <p className="text-slate-600">
+        <p className="text-muted">
           You don&apos;t have access to this department.
         </p>
         <Link href="/app/departments" className="text-brand-600 mt-2 inline-block">
@@ -97,12 +97,12 @@ export default async function DepartmentDetailPage({
   return (
     <div className="p-6 lg:p-8 max-w-7xl mx-auto">
       {/* Breadcrumb */}
-      <div className="flex items-center gap-2 text-sm text-slate-500 mb-4">
-        <Link href="/app/departments" className="hover:text-slate-700">
+      <div className="flex items-center gap-2 text-sm text-muted mb-4">
+        <Link href="/app/departments" className="hover:text-ink/80">
           Departments
         </Link>
         <span>/</span>
-        <span className="text-slate-900 font-medium">{department.name}</span>
+        <span className="text-ink font-medium">{department.name}</span>
       </div>
 
       {/* Header */}
@@ -115,11 +115,11 @@ export default async function DepartmentDetailPage({
             {department.name.charAt(0).toUpperCase()}
           </div>
           <div>
-            <h1 className="text-2xl font-bold text-slate-900">
+            <h1 className="text-2xl font-bold text-ink">
               {department.name}
             </h1>
             {department.description && (
-              <p className="text-slate-500 mt-0.5">{department.description}</p>
+              <p className="text-muted mt-0.5">{department.description}</p>
             )}
           </div>
         </div>
@@ -128,23 +128,23 @@ export default async function DepartmentDetailPage({
       {/* Progress summary */}
       <Card className="p-6 mb-8">
         <div className="flex items-center justify-between mb-4">
-          <h2 className="font-semibold text-slate-900">Overall progress</h2>
-          <span className="text-2xl font-bold text-slate-900">
+          <h2 className="font-semibold text-ink">Overall progress</h2>
+          <span className="text-2xl font-bold text-ink">
             {p?.progress_percentage || 0}%
           </span>
         </div>
         <ProgressBar value={p?.progress_percentage || 0} size="sm" />
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-5">
           <div>
-            <p className="text-xs text-slate-500 uppercase tracking-wide">
+            <p className="text-xs text-muted uppercase tracking-wide">
               Total
             </p>
-            <p className="text-xl font-bold text-slate-900">
+            <p className="text-xl font-bold text-ink">
               {p?.total_tasks || 0}
             </p>
           </div>
           <div>
-            <p className="text-xs text-slate-500 uppercase tracking-wide">
+            <p className="text-xs text-muted uppercase tracking-wide">
               Completed
             </p>
             <p className="text-xl font-bold text-emerald-600">
@@ -152,7 +152,7 @@ export default async function DepartmentDetailPage({
             </p>
           </div>
           <div>
-            <p className="text-xs text-slate-500 uppercase tracking-wide">
+            <p className="text-xs text-muted uppercase tracking-wide">
               Pending
             </p>
             <p className="text-xl font-bold text-blue-600">
@@ -160,7 +160,7 @@ export default async function DepartmentDetailPage({
             </p>
           </div>
           <div>
-            <p className="text-xs text-slate-500 uppercase tracking-wide">
+            <p className="text-xs text-muted uppercase tracking-wide">
               Overdue
             </p>
             <p className="text-xl font-bold text-red-600">
@@ -174,7 +174,7 @@ export default async function DepartmentDetailPage({
         {/* Boards */}
         <div className="lg:col-span-2 space-y-4">
           <div className="flex items-center justify-between">
-            <h2 className="font-semibold text-slate-900">Boards</h2>
+            <h2 className="font-semibold text-ink">Boards</h2>
             {canManage && (
               <CreateBoardDialog departmentId={department.id} />
             )}
@@ -186,15 +186,15 @@ export default async function DepartmentDetailPage({
                 <Link key={board.id} href={`/app/boards?board=${board.id}`}>
                   <Card className="p-5 hover:shadow-md transition-shadow cursor-pointer flex items-center justify-between">
                     <div>
-                      <h3 className="font-semibold text-slate-900">
+                      <h3 className="font-semibold text-ink">
                         {board.name}
                       </h3>
-                      <p className="text-sm text-slate-500 mt-0.5">
+                      <p className="text-sm text-muted mt-0.5">
                         {board.description ||
                           `${board.lists?.length || 0} lists`}
                       </p>
                     </div>
-                    <svg className="h-5 w-5 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+                    <svg className="h-5 w-5 text-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
                       <polyline points="9 18 15 12 9 6" />
                     </svg>
                   </Card>
@@ -203,7 +203,7 @@ export default async function DepartmentDetailPage({
             </div>
           ) : (
             <Card className="p-10 text-center">
-              <p className="text-slate-500 mb-3">No boards yet.</p>
+              <p className="text-muted mb-3">No boards yet.</p>
               {canManage && (
                 <CreateBoardDialog departmentId={department.id} />
               )}
@@ -213,26 +213,26 @@ export default async function DepartmentDetailPage({
           {/* Recent tasks */}
           {recentTasks.length > 0 && (
             <div className="pt-4">
-              <h2 className="font-semibold text-slate-900 mb-3">
+              <h2 className="font-semibold text-ink mb-3">
                 Recent tasks
               </h2>
-              <Card className="divide-y divide-slate-100">
+              <Card className="divide-y divide-line">
                 {recentTasks.map((t) => (
                   <Link
                     key={t.id}
                     href={`/app/boards?task=${t.id}`}
-                    className="flex items-center gap-3 p-4 hover:bg-slate-50"
+                    className="flex items-center gap-3 p-4 hover:bg-brand-50"
                   >
                     <div
                       className={`h-2 w-2 rounded-full ${
-                        t.is_completed ? "bg-emerald-500" : "bg-slate-300"
+                        t.is_completed ? "bg-emerald-500" : "bg-line"
                       }`}
                     />
                     <span
                       className={`flex-1 text-sm ${
                         t.is_completed
-                          ? "line-through text-slate-400"
-                          : "text-slate-900 font-medium"
+                          ? "line-through text-muted"
+                          : "text-ink font-medium"
                       }`}
                     >
                       {t.title}
@@ -244,7 +244,7 @@ export default async function DepartmentDetailPage({
                         size="xs"
                       />
                     )}
-                    <span className="text-xs text-slate-400">
+                    <span className="text-xs text-muted">
                       {timeAgo(t.updated_at)}
                     </span>
                   </Link>
@@ -257,14 +257,14 @@ export default async function DepartmentDetailPage({
         {/* Members */}
         <div>
           <div className="flex items-center justify-between mb-3">
-            <h2 className="font-semibold text-slate-900">
+            <h2 className="font-semibold text-ink">
               Members ({members?.length || 0})
             </h2>
             {canManage && (
               <AddMemberDialog departmentId={department.id} />
             )}
           </div>
-          <Card className="divide-y divide-slate-100">
+          <Card className="divide-y divide-line">
             {(members || []).map((m: any) => (
               <div key={m.id} className="flex items-center gap-3 p-4">
                 <Avatar
@@ -273,10 +273,10 @@ export default async function DepartmentDetailPage({
                   size="sm"
                 />
                 <div className="min-w-0 flex-1">
-                  <p className="text-sm font-medium text-slate-900 truncate">
+                  <p className="text-sm font-medium text-ink truncate">
                     {m.profiles?.full_name || "Unknown"}
                   </p>
-                  <p className="text-xs text-slate-500 truncate">
+                  <p className="text-xs text-muted truncate">
                     {m.profiles?.email}
                   </p>
                 </div>
@@ -284,7 +284,7 @@ export default async function DepartmentDetailPage({
                   color={
                     m.role === "manager"
                       ? "bg-brand-100 text-brand-700"
-                      : "bg-slate-100 text-slate-600"
+                      : "bg-line/60 text-muted"
                   }
                 >
                   {m.role}
@@ -292,7 +292,7 @@ export default async function DepartmentDetailPage({
               </div>
             ))}
             {(!members || members.length === 0) && (
-              <div className="p-6 text-center text-sm text-slate-500">
+              <div className="p-6 text-center text-sm text-muted">
                 No members yet.
               </div>
             )}

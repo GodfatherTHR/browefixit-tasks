@@ -38,12 +38,12 @@ export function AddMemberDialog({ departmentId }: { departmentId: string }) {
         <ModalHeader title="Add member" onClose={() => setOpen(false)} />
         <form action={handleSubmit} className="p-5 space-y-4">
           {error && (
-            <div className="bg-red-50 border border-red-200 text-red-700 text-sm rounded-lg p-3">
+            <div className="bg-red-600/10 border border-red-600/20 text-red-600 text-sm rounded-lg p-3">
               {error}
             </div>
           )}
           <div className="space-y-1.5">
-            <label className="text-sm font-medium text-slate-700">
+            <label className="text-sm font-medium text-ink/80">
               Member email <span className="text-red-500">*</span>
             </label>
             <Input
@@ -53,12 +53,12 @@ export function AddMemberDialog({ departmentId }: { departmentId: string }) {
               placeholder="colleague@browefixit.com"
               autoFocus
             />
-            <p className="text-xs text-slate-400">
+            <p className="text-xs text-muted">
               They must have signed up with this email.
             </p>
           </div>
           <div className="space-y-1.5">
-            <label className="text-sm font-medium text-slate-700">Role</label>
+            <label className="text-sm font-medium text-ink/80">Role</label>
             <Select name="role" defaultValue="member">
               <option value="member">Member</option>
               <option value="manager">Manager (can manage dept)</option>

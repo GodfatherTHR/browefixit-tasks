@@ -18,18 +18,18 @@ function LoginForm() {
         <div className="h-9 w-9 rounded-lg bg-brand-600 flex items-center justify-center text-white font-bold">
           B
         </div>
-        <span className="text-xl font-bold text-slate-900">Browefixit Tasks</span>
+        <span className="text-xl font-bold text-ink">Browefixit Tasks</span>
       </div>
 
       <div className="space-y-2">
-        <h2 className="text-2xl font-bold text-slate-900">Welcome back</h2>
-        <p className="text-slate-500">
+        <h2 className="text-2xl font-bold text-ink">Welcome back</h2>
+        <p className="text-muted">
           Sign in to manage your team&apos;s tasks and boards.
         </p>
       </div>
 
       {error && (
-        <div className="bg-red-50 border border-red-200 text-red-700 text-sm rounded-lg p-3">
+        <div className="bg-red-600/10 border border-red-600/20 text-red-600 text-sm rounded-lg p-3">
           {error}
         </div>
       )}
@@ -37,7 +37,7 @@ function LoginForm() {
       <form action={signIn} className="space-y-5">
         <input type="hidden" name="redirect" value={redirect} />
         <div className="space-y-1.5">
-          <label className="text-sm font-medium text-slate-700">Email</label>
+          <label className="text-sm font-medium text-ink/80">Email</label>
           <Input
             type="email"
             name="email"
@@ -47,7 +47,7 @@ function LoginForm() {
           />
         </div>
         <div className="space-y-1.5">
-          <label className="text-sm font-medium text-slate-700">Password</label>
+          <label className="text-sm font-medium text-ink/80">Password</label>
           <Input
             type="password"
             name="password"
@@ -62,11 +62,11 @@ function LoginForm() {
         </Button>
       </form>
 
-      <p className="text-center text-sm text-slate-500">
+      <p className="text-center text-sm text-muted">
         Don&apos;t have an account?{" "}
         <Link
           href="/signup"
-          className="text-brand-600 font-medium hover:underline"
+          className="text-brand-500 font-medium hover:underline"
         >
           Sign up
         </Link>
@@ -77,7 +77,7 @@ function LoginForm() {
 
 export default function LoginPage() {
   return (
-    <Suspense fallback={<div className="text-slate-400">Loading...</div>}>
+    <Suspense fallback={<div className="text-muted">Loading...</div>}>
       <LoginForm />
     </Suspense>
   );

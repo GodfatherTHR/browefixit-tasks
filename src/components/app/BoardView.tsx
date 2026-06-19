@@ -2,14 +2,19 @@
 
 import { useState, useCallback, useEffect } from "react";
 import { useRouter } from "next/navigation";
+import dynamic from "next/dynamic";
 import { createClient } from "@/lib/supabase/client";
 import { TaskCard } from "./TaskCard";
-import { TaskDetailModal } from "./TaskDetailModal";
 import { AddListDialog } from "./AddListDialog";
 import { Button } from "@/components/ui/Button";
 import { Avatar } from "@/components/ui/Avatar";
 import { PRIORITY_META, cn } from "@/lib/utils";
 import { ListColumn, Task } from "@/lib/types";
+
+const TaskDetailModal = dynamic(
+  () => import("./TaskDetailModal").then((m) => m.TaskDetailModal),
+  { ssr: false }
+);
 
 interface BoardViewProps {
   board: {
@@ -302,9 +307,9 @@ export function BoardView({ board, currentUserId, openTaskId }: BoardViewProps) 
     <div className="flex flex-col h-[calc(100vh-200px)]">
       {/* Board header */}
       <div className="mb-4">
-        <h2 className="text-xl font-bold text-slate-900">{board.name}</h2>
+        <h2 className="text-xl font-bold text-ink">{board.name}</h2>
         {board.description && (
-          <p className="text-sm text-slate-500 mt-0.5">{board.description}</p>
+          <p className="text-sm text-muted mt-0.5">{board.description}</p>
         )}
       </div>
 
@@ -316,7 +321,7 @@ export function BoardView({ board, currentUserId, openTaskId }: BoardViewProps) 
             return (
               <div
                 key={list.id}
-                className="w-72 shrink-0 flex flex-col bg-slate-100/70 rounded-xl"
+                className="w-72 shrink-0 flex flex-col bg-paper/80 rounded-xl"
                 onDragOver={(e) => {
                   e.preventDefault();
                   setDragOverList(list.id);
@@ -332,10 +337,10 @@ export function BoardView({ board, currentUserId, openTaskId }: BoardViewProps) 
                 {/* List header */}
                 <div className="flex items-center justify-between px-3 py-2.5">
                   <div className="flex items-center gap-2">
-                    <h3 className="font-semibold text-slate-700 text-sm">
+                    <h3 className="font-semibold text-ink/80 text-sm">
                       {list.name}
                     </h3>
-                    <span className="text-xs text-slate-400 bg-white rounded-full px-2 py-0.5">
+                    <span className="text-xs text-muted bg-white rounded-full px-2 py-0.5">
                       {tasks.length}
                     </span>
                   </div>
@@ -345,7 +350,7 @@ export function BoardView({ board, currentUserId, openTaskId }: BoardViewProps) 
                 <div
                   className={cn(
                     "flex-1 overflow-y-auto px-2 pb-2 space-y-2 min-h-[100px] rounded-lg transition-colors",
-                    dragOverList === list.id && "bg-brand-100/50"
+                    dragOverList === list.id && "bg-brand-50/80"
                   )}
                 >
                   {tasks.map((task) => (
@@ -365,7 +370,7 @@ export function BoardView({ board, currentUserId, openTaskId }: BoardViewProps) 
                   ))}
 
                   {tasks.length === 0 && !addingToList && (
-                    <div className="text-center py-6 text-xs text-slate-400 border-2 border-dashed border-slate-200 rounded-lg">
+                    <div className="text-center py-6 text-xs text-muted border-2 border-dashed border-line rounded-lg">
                       Drop tasks here
                     </div>
                   )}
@@ -379,7 +384,7 @@ export function BoardView({ board, currentUserId, openTaskId }: BoardViewProps) 
                   ) : (
                     <button
                       onClick={() => setAddingToList(list.id)}
-                      className="w-full text-left text-sm text-slate-500 hover:text-slate-700 hover:bg-white rounded-lg px-3 py-2 transition-colors flex items-center gap-1.5"
+                      className="w-full text-left text-sm text-muted hover:text-ink/80 hover:bg-white rounded-lg px-3 py-2 transition-colors flex items-center gap-1.5"
                     >
                       <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
                         <line x1="12" y1="5" x2="12" y2="19" />
@@ -432,7 +437,7 @@ function QuickAddForm({
 }) {
   const [title, setTitle] = useState("");
   return (
-    <div className="bg-white rounded-lg p-2 shadow-sm border border-slate-200">
+    <div className="bg-white rounded-lg p-2 shadow-sm border border-line">
       <textarea
         autoFocus
         value={title}

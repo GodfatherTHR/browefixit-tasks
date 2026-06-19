@@ -24,13 +24,13 @@ export function ProgressBar({
         ? "bg-blue-500"
         : pct >= 25
           ? "bg-amber-500"
-          : "bg-slate-400";
+          : "bg-line";
 
   return (
     <div className={cn("w-full", className)}>
       <div
         className={cn(
-          "w-full rounded-full bg-slate-200 overflow-hidden",
+          "w-full rounded-full bg-line overflow-hidden",
           size === "sm" ? "h-1.5" : "h-2.5"
         )}
       >
@@ -43,7 +43,7 @@ export function ProgressBar({
         />
       </div>
       {showLabel && (
-        <div className="mt-1 text-xs text-slate-500">{pct}% complete</div>
+        <div className="mt-1 text-xs text-muted">{pct}% complete</div>
       )}
     </div>
   );

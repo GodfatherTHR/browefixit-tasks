@@ -4,7 +4,7 @@ import { Profile, DepartmentMember } from "./types";
 
 // Get the current user's profile (redirects to login if not authed)
 export async function getCurrentProfile(): Promise<Profile> {
-  const supabase = createClient();
+  const supabase = await createClient();
   const {
     data: { user },
   } = await supabase.auth.getUser();
@@ -28,7 +28,7 @@ export async function getCurrentProfile(): Promise<Profile> {
 
 // Get the current user's departments
 export async function getCurrentDepartments(): Promise<DepartmentMember[]> {
-  const supabase = createClient();
+  const supabase = await createClient();
   const {
     data: { user },
   } = await supabase.auth.getUser();

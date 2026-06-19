@@ -9,7 +9,7 @@ import { timeAgo, PRIORITY_META } from "@/lib/utils";
 
 export default async function DashboardPage() {
   const { profile, isAdmin } = await getAppContext();
-  const supabase = createClient();
+  const supabase = await createClient();
 
   // Department progress from the view
   const { data: progressRows } = await supabase
@@ -55,15 +55,15 @@ export default async function DashboardPage() {
       {/* Header */}
       <div className="flex items-center justify-between mb-8">
         <div>
-          <h1 className="text-2xl font-bold text-slate-900">
+          <h1 className="text-2xl font-bold text-ink">
             Welcome back, {profile.full_name?.split(" ")[0] || "there"} 👋
           </h1>
-          <p className="text-slate-500 mt-1">
+          <p className="text-muted mt-1">
             Here&apos;s how your team is doing today.
           </p>
         </div>
         <Link href="/app/boards">
-          <button className="inline-flex items-center gap-2 h-10 px-4 rounded-lg bg-brand-600 text-white text-sm font-medium hover:bg-brand-700">
+          <button className="inline-flex items-center gap-2 h-10 px-4 rounded-lg bg-brand-500 text-white text-sm font-medium hover:bg-brand-600">
             View boards →
           </button>
         </Link>
@@ -101,10 +101,10 @@ export default async function DashboardPage() {
       <section className="mb-10">
         <div className="flex items-center justify-between mb-4">
           <div>
-            <h2 className="text-lg font-semibold text-slate-900">
+            <h2 className="text-lg font-semibold text-ink">
               Department progress
             </h2>
-            <p className="text-sm text-slate-500">
+            <p className="text-sm text-muted">
               Kon department koto dur agalo
             </p>
           </div>
@@ -119,15 +119,15 @@ export default async function DashboardPage() {
         {departments.length === 0 ? (
           <Card className="p-10 text-center">
             <div className="text-4xl mb-3">🏢</div>
-            <h3 className="font-semibold text-slate-900">No departments yet</h3>
-            <p className="text-sm text-slate-500 mt-1 mb-4">
+            <h3 className="font-semibold text-ink">No departments yet</h3>
+            <p className="text-sm text-muted mt-1 mb-4">
               {isAdmin
                 ? "Create your first department to start tracking work."
                 : "You haven't been added to any department yet."}
             </p>
             {isAdmin && (
               <Link href="/app/departments">
-                <button className="h-10 px-4 rounded-lg bg-brand-600 text-white text-sm font-medium hover:bg-brand-700">
+                <button className="h-10 px-4 rounded-lg bg-brand-500 text-white text-sm font-medium hover:bg-brand-600">
                   Create department
                 </button>
               </Link>
@@ -150,16 +150,16 @@ export default async function DashboardPage() {
                         {dept.department_name.charAt(0).toUpperCase()}
                       </div>
                       <div>
-                        <h3 className="font-semibold text-slate-900">
+                        <h3 className="font-semibold text-ink">
                           {dept.department_name}
                         </h3>
-                        <p className="text-xs text-slate-500">
+                        <p className="text-xs text-muted">
                           {dept.total_tasks} task
                           {dept.total_tasks !== 1 ? "s" : ""}
                         </p>
                       </div>
                     </div>
-                    <span className="text-2xl font-bold text-slate-900">
+                    <span className="text-2xl font-bold text-ink">
                       {dept.progress_percentage}%
                     </span>
                   </div>
@@ -190,13 +190,13 @@ export default async function DashboardPage() {
       <div className="grid lg:grid-cols-2 gap-6">
         {/* My tasks */}
         <Card>
-          <div className="p-5 border-b border-slate-100 flex items-center justify-between">
-            <h2 className="font-semibold text-slate-900">My open tasks</h2>
-            <span className="text-xs text-slate-500">
+          <div className="p-5 border-b border-line flex items-center justify-between">
+            <h2 className="font-semibold text-ink">My open tasks</h2>
+            <span className="text-xs text-muted">
               {myTasks?.length || 0} assigned
             </span>
           </div>
-          <div className="divide-y divide-slate-100">
+          <div className="divide-y divide-line">
             {myTasks && myTasks.length > 0 ? (
               myTasks.map((t: any) => {
                 const meta = PRIORITY_META[t.priority as keyof typeof PRIORITY_META];
@@ -206,14 +206,14 @@ export default async function DashboardPage() {
                   <Link
                     key={t.id}
                     href={`/app/boards?task=${t.id}`}
-                    className="flex items-center gap-3 p-4 hover:bg-slate-50 transition-colors"
+                    className="flex items-center gap-3 p-4 hover:bg-brand-50 transition-colors"
                   >
                     <span className={`h-2 w-2 rounded-full ${meta.dot}`} />
                     <div className="min-w-0 flex-1">
-                      <p className="text-sm font-medium text-slate-900 truncate">
+                      <p className="text-sm font-medium text-ink truncate">
                         {t.title}
                       </p>
-                      <p className="text-xs text-slate-500 truncate">
+                      <p className="text-xs text-muted truncate">
                         {t.lists?.boards?.name}
                         {t.due_date && (
                           <span className={overdue ? "text-red-600 ml-2" : "ml-2"}>
@@ -227,7 +227,7 @@ export default async function DashboardPage() {
                 );
               })
             ) : (
-              <div className="p-10 text-center text-sm text-slate-500">
+              <div className="p-10 text-center text-sm text-muted">
                 🎉 No open tasks assigned to you.
               </div>
             )}
@@ -236,31 +236,31 @@ export default async function DashboardPage() {
 
         {/* Recent activity */}
         <Card>
-          <div className="p-5 border-b border-slate-100">
-            <h2 className="font-semibold text-slate-900">Recent activity</h2>
+          <div className="p-5 border-b border-line">
+            <h2 className="font-semibold text-ink">Recent activity</h2>
           </div>
-          <div className="divide-y divide-slate-100 overflow-y-auto max-h-[400px]">
+          <div className="divide-y divide-line overflow-y-auto max-h-[400px]">
             {recentActivity && recentActivity.length > 0 ? (
               recentActivity.map((a: any) => (
                 <div key={a.id} className="flex items-start gap-3 p-4">
-                  <div className="h-8 w-8 rounded-full bg-slate-100 flex items-center justify-center text-sm flex-shrink-0">
+                  <div className="h-8 w-8 rounded-full bg-line/50 flex items-center justify-center text-sm flex-shrink-0">
                     {actionEmoji(a.action)}
                   </div>
                   <div className="min-w-0 flex-1 text-sm">
-                    <p className="text-slate-700">
-                      <span className="font-medium text-slate-900">
+                    <p className="text-ink/80">
+                      <span className="font-medium text-ink">
                         {a.profiles?.full_name || "Someone"}
                       </span>{" "}
                       {actionText(a.action)}
                     </p>
-                    <p className="text-xs text-slate-400 mt-0.5">
+                    <p className="text-xs text-muted mt-0.5">
                       {timeAgo(a.created_at)}
                     </p>
                   </div>
                 </div>
               ))
             ) : (
-              <div className="p-10 text-center text-sm text-slate-500">
+              <div className="p-10 text-center text-sm text-muted">
                 No activity yet.
               </div>
             )}
@@ -284,15 +284,15 @@ function StatCard({
   tone: "slate" | "emerald" | "blue" | "red";
 }) {
   const tones = {
-    slate: "bg-slate-50 text-slate-600",
-    emerald: "bg-emerald-50 text-emerald-600",
-    blue: "bg-blue-50 text-blue-600",
-    red: "bg-red-50 text-red-600",
+    slate: "bg-paper text-muted",
+    emerald: "bg-green-600/10 text-green-600",
+    blue: "bg-blue-600/10 text-blue-600",
+    red: "bg-red-600/10 text-red-600",
   };
   return (
     <Card className="p-5">
       <div className="flex items-center justify-between">
-        <span className="text-xs font-medium text-slate-500 uppercase tracking-wide">
+        <span className="text-xs font-medium text-muted uppercase tracking-wide">
           {label}
         </span>
         <div
@@ -301,7 +301,7 @@ function StatCard({
           {icon}
         </div>
       </div>
-      <p className="mt-2 text-2xl font-bold text-slate-900">{value}</p>
+      <p className="mt-2 text-2xl font-bold text-ink">{value}</p>
     </Card>
   );
 }
