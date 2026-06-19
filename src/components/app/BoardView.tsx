@@ -10,6 +10,7 @@ import { Button } from "@/components/ui/Button";
 import { Avatar } from "@/components/ui/Avatar";
 import { PRIORITY_META, cn } from "@/lib/utils";
 import { ListColumn, Task } from "@/lib/types";
+import { SkeletonBoard } from "@/components/ui/Skeleton";
 
 const TaskDetailModal = dynamic(
   () => import("./TaskDetailModal").then((m) => m.TaskDetailModal),
@@ -295,11 +296,7 @@ export function BoardView({ board, currentUserId, openTaskId }: BoardViewProps) 
   }
 
   if (loading) {
-    return (
-      <div className="flex items-center justify-center py-20">
-        <div className="animate-spin h-8 w-8 border-2 border-brand-500 border-t-transparent rounded-full shadow-[0_0_16px_rgba(255,77,31,0.3)]" />
-      </div>
-    );
+    return <SkeletonBoard />;
   }
 
   return (

@@ -91,10 +91,8 @@ export const SignInPage: React.FC<SignInPageProps> = ({
         <div className="w-full max-w-md">
           <div className="flex flex-col gap-6">
             {/* Logo */}
-            <div className="animate-element animate-delay-50 flex items-center gap-2 mb-2">
-              <div className="h-9 w-9 rounded-lg bg-brand-500 flex items-center justify-center text-white font-bold shadow-[0_0_24px_rgba(255,77,31,0.45)]">
-                B
-              </div>
+            <div className="animate-element animate-delay-50 flex items-center gap-2.5 mb-2">
+              <img src="/logo.png" alt="BWFi Logo" className="h-9 w-9 object-contain" />
               <span className="text-lg font-bold text-white">Browefixit Tasks</span>
             </div>
 

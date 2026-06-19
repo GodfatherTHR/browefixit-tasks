@@ -5,6 +5,7 @@ import { useSearchParams } from "next/navigation";
 import { signIn } from "../actions";
 import { SignInPage } from "@/components/ui/sign-in";
 import type { Testimonial } from "@/components/ui/sign-in";
+import { SkeletonAuth } from "@/components/ui/Skeleton";
 
 const testimonials: Testimonial[] = [
   {
@@ -54,8 +55,8 @@ export default function LoginPage() {
   return (
     <Suspense
       fallback={
-        <div className="h-screen w-screen bg-[#030303] flex items-center justify-center text-white/40">
-          Loading...
+        <div className="h-screen w-screen bg-[#030303] flex items-center justify-center">
+          <SkeletonAuth />
         </div>
       }
     >

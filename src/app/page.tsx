@@ -14,10 +14,8 @@ export default async function LandingPage() {
       {/* Nav */}
       <header className="sticky top-0 z-40 border-b border-brand-500/20 bg-black/75 backdrop-blur-xl">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 h-16 flex items-center justify-between">
-          <Link href="/" className="flex items-center gap-2">
-            <div className="h-8 w-8 rounded-lg bg-brand-500 flex items-center justify-center text-white font-bold shadow-[0_0_24px_rgba(255,77,31,0.45)]">
-              B
-            </div>
+          <Link href="/" className="flex items-center gap-2.5">
+            <img src="/logo.png" alt="BWFi Logo" className="h-8 w-8 object-contain" />
             <span className="text-lg font-bold text-white">
               Browefixit Tasks
             </span>
