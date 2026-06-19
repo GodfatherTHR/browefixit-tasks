@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { createClient } from "@/lib/supabase/server";
 import { Button } from "@/components/ui/Button";
+import ShaderBackground from "@/components/ui/shader-background";
 
 export default async function LandingPage() {
   const supabase = await createClient();
@@ -44,7 +45,7 @@ export default async function LandingPage() {
 
       {/* Hero */}
       <section className="relative overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-b from-brand-50 to-paper" />
+        <ShaderBackground />
         <div className="relative mx-auto max-w-6xl px-4 sm:px-6 pt-20 pb-24 text-center">
           <div className="inline-flex items-center gap-2 rounded-full border border-brand-200 bg-brand-50 px-4 py-1.5 text-sm font-medium text-brand-700 mb-6">
             <span className="h-2 w-2 rounded-full bg-brand-500 animate-pulse" />

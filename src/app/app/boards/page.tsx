@@ -14,8 +14,9 @@ const BoardView = dynamic(
 export default async function BoardsPage({
   searchParams,
 }: {
-  searchParams: { board?: string; task?: string };
+  searchParams: Promise<{ board?: string; task?: string }>;
 }) {
+  const { board: boardId, task: openTaskId } = await searchParams;
   const { profile, departments, isAdmin } = await getAppContext();
   const supabase = await createClient();
 
@@ -33,7 +34,7 @@ export default async function BoardsPage({
     boards = data || [];
   }
 
-  const selectedBoardId = searchParams.board || boards[0]?.id;
+  const selectedBoardId = boardId || boards[0]?.id;
 
   // Load selected board's full data
   let selectedBoard: any = null;
@@ -115,7 +116,7 @@ export default async function BoardsPage({
         <BoardView
           board={selectedBoard}
           currentUserId={profile.id}
-          openTaskId={searchParams.task}
+          openTaskId={openTaskId}
         />
       ) : null}
     </div>

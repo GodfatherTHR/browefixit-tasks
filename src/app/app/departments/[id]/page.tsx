@@ -14,8 +14,9 @@ import { timeAgo } from "@/lib/utils";
 export default async function DepartmentDetailPage({
   params,
 }: {
-  params: { id: string };
+  params: Promise<{ id: string }>;
 }) {
+  const { id } = await params;
   const { profile, isAdmin } = await getAppContext();
   const supabase = await createClient();
 
@@ -23,7 +24,7 @@ export default async function DepartmentDetailPage({
   const { data: department } = await supabase
     .from("departments")
     .select("*")
-    .eq("id", params.id)
+    .eq("id", id)
     .single();
   if (!department) notFound();
 
@@ -31,7 +32,7 @@ export default async function DepartmentDetailPage({
   const { data: myMembership } = await supabase
     .from("department_members")
     .select("role")
-    .eq("department_id", params.id)
+    .eq("department_id", id)
     .eq("user_id", profile.id)
     .single();
   const isMember = !!myMembership;
@@ -43,7 +44,7 @@ export default async function DepartmentDetailPage({
         <p className="text-muted">
           You don&apos;t have access to this department.
         </p>
-        <Link href="/app/departments" className="text-brand-600 mt-2 inline-block">
+        <Link href="/app/departments" className="text-brand-500 mt-2 inline-block">
           ← Back to departments
         </Link>
       </div>
@@ -54,21 +55,21 @@ export default async function DepartmentDetailPage({
   const { data: progress } = await supabase
     .from("v_department_progress")
     .select("*")
-    .eq("department_id", params.id)
+    .eq("department_id", id)
     .single();
 
   // Members
   const { data: members } = await supabase
     .from("department_members")
     .select("*, profiles(*)")
-    .eq("department_id", params.id)
+    .eq("department_id", id)
     .order("joined_at", { ascending: true });
 
   // Boards
   const { data: boards } = await supabase
     .from("boards")
     .select("*, lists(id)")
-    .eq("department_id", params.id)
+    .eq("department_id", id)
     .eq("is_archived", false)
     .order("created_at", { ascending: true });
 
