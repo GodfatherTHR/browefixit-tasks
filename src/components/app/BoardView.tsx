@@ -7,8 +7,7 @@ import { createClient } from "@/lib/supabase/client";
 import { TaskCard } from "./TaskCard";
 import { AddListDialog } from "./AddListDialog";
 import { Button } from "@/components/ui/Button";
-import { Avatar } from "@/components/ui/Avatar";
-import { PRIORITY_META, cn } from "@/lib/utils";
+import { cn } from "@/lib/utils";
 import { ListColumn, Task } from "@/lib/types";
 import { SkeletonBoard } from "@/components/ui/Skeleton";
 
@@ -88,6 +87,7 @@ export function BoardView({ board, currentUserId, openTaskId }: BoardViewProps) 
 
   // Load on mount + when board changes
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     loadBoard();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [board.id]);
@@ -194,7 +194,7 @@ export function BoardView({ board, currentUserId, openTaskId }: BoardViewProps) 
         });
       }
       router.refresh();
-    } catch (e) {
+    } catch {
       // Revert on error
       loadBoard();
     }
@@ -252,7 +252,7 @@ export function BoardView({ board, currentUserId, openTaskId }: BoardViewProps) 
         });
       }
       router.refresh();
-    } catch (e) {
+    } catch {
       // Revert on error
       loadBoard();
     }
@@ -300,7 +300,7 @@ export function BoardView({ board, currentUserId, openTaskId }: BoardViewProps) 
   }
 
   return (
-    <div className="flex flex-col h-[calc(100vh-200px)]">
+    <div className="flex flex-col h-[calc(100dvh-12rem)] sm:h-[calc(100dvh-10rem)]">
       {/* Board header */}
       <div className="mb-4">
         <h2 className="text-xl font-bold text-white">{board.name}</h2>

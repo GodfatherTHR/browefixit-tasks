@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 
 interface ShaderBackgroundProps {
   className?: string;
@@ -8,6 +8,17 @@ interface ShaderBackgroundProps {
 
 const ShaderBackground = ({ className }: ShaderBackgroundProps) => {
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  // On small screens we skip the WebGL animation loop entirely to save
+  // battery / reduce heat, and render a static branded gradient instead.
+  const [useFallback, setUseFallback] = useState(false);
+
+  useEffect(() => {
+    const mql = window.matchMedia('(max-width: 767px)');
+    const sync = () => setUseFallback(mql.matches);
+    sync();
+    mql.addEventListener('resize', sync);
+    return () => mql.removeEventListener('resize', sync);
+  }, []);
 
   // Vertex shader source code
   const vsSource = `
@@ -121,7 +132,6 @@ const ShaderBackground = ({ className }: ShaderBackgroundProps) => {
     gl.compileShader(shader);
 
     if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) {
-      console.error('Shader compile error: ', gl.getShaderInfoLog(shader));
       gl.deleteShader(shader);
       return null;
     }
@@ -143,7 +153,6 @@ const ShaderBackground = ({ className }: ShaderBackgroundProps) => {
     gl.linkProgram(shaderProgram);
 
     if (!gl.getProgramParameter(shaderProgram, gl.LINK_STATUS)) {
-      console.error('Shader program link error: ', gl.getProgramInfoLog(shaderProgram));
       return null;
     }
 
@@ -151,12 +160,13 @@ const ShaderBackground = ({ className }: ShaderBackgroundProps) => {
   };
 
   useEffect(() => {
+    if (useFallback) return;
+
     const canvas = canvasRef.current;
     if (!canvas) return;
 
     const gl = canvas.getContext('webgl');
     if (!gl) {
-      console.warn('WebGL not supported.');
       return;
     }
 
@@ -233,7 +243,20 @@ const ShaderBackground = ({ className }: ShaderBackgroundProps) => {
       window.removeEventListener('resize', resizeCanvas);
       cancelAnimationFrame(animationId);
     };
-  }, []);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [useFallback]);
+
+  if (useFallback) {
+    return (
+      <div
+        className={className ?? "absolute inset-0 w-full h-full"}
+        style={{
+          background:
+            'radial-gradient(ellipse 80% 60% at 30% 20%, rgba(255, 77, 31, 0.18) 0%, transparent 60%), radial-gradient(ellipse 60% 50% at 70% 80%, rgba(255, 77, 31, 0.1) 0%, transparent 60%), radial-gradient(ellipse 50% 40% at 50% 50%, rgba(255, 120, 60, 0.06) 0%, transparent 60%)',
+        }}
+      />
+    );
+  }
 
   return (
     <canvas

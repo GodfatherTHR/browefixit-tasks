@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
+import { createPortal } from "react-dom";
 import { cn } from "@/lib/utils";
 
 interface ModalProps {
@@ -47,19 +48,16 @@ export function Modal({
 
   if (!open) return null;
 
-  return (
-    <div className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto p-4 sm:p-6 md:p-10">
-      {/* Backdrop */}
+  const dialog = (
+    <div className="app-glass-shell fixed inset-0 z-50 flex items-center justify-center sm:items-start sm:pt-10 overflow-y-auto p-4 sm:p-6">
       <div
         className="fixed inset-0 bg-black/60 backdrop-blur-md"
         onClick={onClose}
         aria-hidden
       />
-
-      {/* Content */}
       <div
         className={cn(
-          "relative z-10 w-full rounded-2xl border border-white/10 bg-[#0a0a0a]/90 backdrop-blur-2xl shadow-[0_24px_80px_rgba(0,0,0,0.6),inset_0_1px_0_rgba(255,255,255,0.06)] my-auto",
+          "relative z-10 w-full rounded-2xl border border-white/10 bg-[#0a0a0a]/90 backdrop-blur-2xl shadow-[0_24px_80px_rgba(0,0,0,0.6),inset_0_1px_0_rgba(255,255,255,0.06)]",
           sizeClasses[size],
           className
         )}
@@ -70,6 +68,8 @@ export function Modal({
       </div>
     </div>
   );
+
+  return createPortal(dialog, document.body);
 }
 
 export function ModalHeader({

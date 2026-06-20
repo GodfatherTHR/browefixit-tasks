@@ -5,8 +5,6 @@ import { getAppContext } from "@/lib/auth";
 import { Card } from "@/components/ui/Card";
 import { EmptyState } from "@/components/ui/EmptyState";
 
-import { timeAgo } from "@/lib/utils";
-
 const BoardView = dynamic(
   () => import("@/components/app/BoardView").then((m) => m.BoardView)
 );
@@ -70,7 +68,7 @@ export default async function BoardsPage({
                 className={`flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium whitespace-nowrap transition-colors ${
                   active
                     ? "bg-brand-500 text-white"
-                    : "bg-white border border-line text-ink/80 hover:bg-brand-50"
+                    : "bg-white border border-line text-ink/80 hover:bg-white/10"
                 }`}
               >
                 <span
@@ -112,12 +110,23 @@ export default async function BoardsPage({
             }
           />
         </Card>
-      ) : selectedBoard ? (
+          ) : selectedBoard ? (
         <BoardView
           board={selectedBoard}
           currentUserId={profile.id}
           openTaskId={openTaskId}
         />
+      ) : boardId && boards.length > 0 ? (
+        <Card className="p-8 text-center">
+          <svg className="h-10 w-10 mx-auto text-muted mb-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+            <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+          </svg>
+          <h3 className="font-semibold text-ink">No access to this board</h3>
+          <p className="text-muted text-sm mt-1">
+            You don&apos;t have permission to view this board. Select a board you have access to above.
+          </p>
+        </Card>
       ) : null}
     </div>
   );

@@ -107,6 +107,30 @@ html {
   color: rgba(255, 255, 255, 0.94);
 }
 
+.app-glass-shell .text-ink\/80 {
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.app-glass-shell .text-ink\/60 {
+  color: rgba(255, 255, 255, 0.54);
+}
+
+.app-glass-shell .text-ink\/50 {
+  color: rgba(255, 255, 255, 0.45);
+}
+
+.app-glass-shell .text-ink\/40 {
+  color: rgba(255, 255, 255, 0.36);
+}
+
+.app-glass-shell .text-ink\/30 {
+  color: rgba(255, 255, 255, 0.28);
+}
+
+.app-glass-shell .text-ink\/20 {
+  color: rgba(255, 255, 255, 0.18);
+}
+
 .app-glass-shell .text-muted {
   color: rgba(255, 255, 255, 0.58);
 }
@@ -120,6 +144,36 @@ html {
   background-color: rgba(255, 255, 255, 0.055);
 }
 
+.app-glass-shell .bg-white\/60,
+.app-glass-shell .bg-paper\/50 {
+  background-color: rgba(255, 255, 255, 0.04);
+}
+
+.app-glass-shell .bg-brand-50 {
+  background-color: rgba(255, 77, 31, 0.1);
+}
+
+.app-glass-shell .bg-red-50 {
+  background-color: rgba(239, 68, 68, 0.1);
+}
+
+.app-glass-shell .bg-brand-100 {
+  background-color: rgba(255, 77, 31, 0.15);
+}
+
+.app-glass-shell .bg-emerald-100 {
+  background-color: rgba(16, 185, 129, 0.15);
+}
+
+.app-glass-shell .text-emerald-700,
+.app-glass-shell .text-emerald-800 {
+  color: #6ee7b7;
+}
+
+.app-glass-shell .text-brand-700 {
+  color: #ff8360;
+}
+
 .app-glass-shell .divide-line > :not([hidden]) ~ :not([hidden]) {
   border-color: rgba(255, 255, 255, 0.10);
 }
@@ -127,6 +181,11 @@ html {
 .app-glass-shell input,
 .app-glass-shell textarea,
 .app-glass-shell select {
+  color: #ffffff;
+}
+
+.app-glass-shell select option {
+  background-color: #1a1a1a;
   color: #ffffff;
 }
 

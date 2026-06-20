@@ -57,7 +57,7 @@ export async function updateSession(request: NextRequest) {
   return supabaseResponse;
 }
 
-export const middleware = updateSession;
+export const proxy = updateSession;
 
 export const config = {
   matcher: [

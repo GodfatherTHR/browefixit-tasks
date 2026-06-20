@@ -92,7 +92,7 @@ export const SignInPage: React.FC<SignInPageProps> = ({
           <div className="flex flex-col gap-6">
             {/* Logo */}
             <div className="animate-element animate-delay-50 flex items-center gap-2.5 mb-2">
-              <img src="/logo.png" alt="BWFi Logo" className="h-9 w-9 object-contain" />
+              <img src="https://res.cloudinary.com/dkeqcvoqi/image/upload/v1781943381/new-logo_nhsjpc.png" alt="BWFi Logo" className="h-9 w-9 object-contain" />
               <span className="text-lg font-bold text-white">Browefixit Tasks</span>
             </div>
 
@@ -159,7 +159,7 @@ export const SignInPage: React.FC<SignInPageProps> = ({
                 </GlassInputWrapper>
               </div>
 
-              <div className="animate-element animate-delay-500 flex items-center justify-between text-sm">
+              <div className="animate-element animate-delay-500 flex flex-wrap items-center justify-between gap-2 text-sm">
                 <label className="flex items-center gap-3 cursor-pointer">
                   <input
                     type="checkbox"

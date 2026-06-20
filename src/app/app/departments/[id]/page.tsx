@@ -1,12 +1,10 @@
 import Link from "next/link";
-import { notFound } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { getAppContext } from "@/lib/auth";
 import { Card } from "@/components/ui/Card";
 import { Badge } from "@/components/ui/Badge";
 import { ProgressBar } from "@/components/ui/ProgressBar";
 import { Avatar } from "@/components/ui/Avatar";
-import { Button } from "@/components/ui/Button";
 import { AddMemberDialog } from "@/components/app/AddMemberDialog";
 import { CreateBoardDialog } from "@/components/app/CreateBoardDialog";
 import { timeAgo } from "@/lib/utils";
@@ -26,7 +24,32 @@ export default async function DepartmentDetailPage({
     .select("*")
     .eq("id", id)
     .single();
-  if (!department) notFound();
+  if (!department) {
+    return (
+      <div className="p-8 text-center max-w-7xl mx-auto">
+        <div className="space-y-3">
+          <svg className="h-12 w-12 mx-auto text-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+            <circle cx="12" cy="12" r="10" />
+            <path d="M12 8v4" />
+            <path d="M12 16h.01" />
+          </svg>
+          <h2 className="text-xl font-semibold text-ink">Department not found</h2>
+          <p className="text-muted">
+            This department doesn&apos;t exist or has been removed.
+          </p>
+          <Link
+            href="/app/departments"
+            className="text-brand-500 mt-2 inline-flex items-center gap-1 hover:underline"
+          >
+            <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <polyline points="15 18 9 12 15 6" />
+            </svg>
+            Back to departments
+          </Link>
+        </div>
+      </div>
+    );
+  }
 
   // Check access: admin or member
   const { data: myMembership } = await supabase
@@ -40,13 +63,27 @@ export default async function DepartmentDetailPage({
 
   if (!isMember && !isAdmin) {
     return (
-      <div className="p-8 text-center">
-        <p className="text-muted">
-          You don&apos;t have access to this department.
-        </p>
-        <Link href="/app/departments" className="text-brand-500 mt-2 inline-block">
-          ← Back to departments
-        </Link>
+      <div className="p-8 text-center max-w-7xl mx-auto">
+        <div className="space-y-3">
+          <svg className="h-12 w-12 mx-auto text-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+            <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+          </svg>
+          <h2 className="text-xl font-semibold text-ink">No access</h2>
+          <p className="text-muted">
+            You don&apos;t have permission to view this department.
+            Contact your admin to be added as a member.
+          </p>
+          <Link
+            href="/app/departments"
+            className="text-brand-500 mt-2 inline-flex items-center gap-1 hover:underline"
+          >
+            <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <polyline points="15 18 9 12 15 6" />
+            </svg>
+            Back to departments
+          </Link>
+        </div>
       </div>
     );
   }
@@ -222,7 +259,7 @@ export default async function DepartmentDetailPage({
                   <Link
                     key={t.id}
                     href={`/app/boards?task=${t.id}`}
-                    className="flex items-center gap-3 p-4 hover:bg-brand-50"
+                    className="flex items-center gap-3 p-4 hover:bg-white/10"
                   >
                     <div
                       className={`h-2 w-2 rounded-full ${

@@ -28,9 +28,9 @@ export function Sidebar({ profile, departments, isAdmin }: SidebarProps) {
   return (
     <>
       {/* Mobile top bar */}
-      <div className="lg:hidden sticky top-0 z-30 flex items-center justify-between h-14 px-4 bg-black/70 backdrop-blur-xl border-b border-white/10">
-        <Link href="/app" className="flex items-center gap-2">
-          <img src="/logo.png" alt="BWFi Logo" className="h-7 w-7 object-contain" />
+      <div className="lg:hidden sticky top-0 z-30 w-full flex items-center justify-between h-14 px-4 bg-black/70 backdrop-blur-xl border-b border-white/10">
+        <Link href="/" className="flex items-center gap-2">
+          <img src="https://res.cloudinary.com/dkeqcvoqi/image/upload/v1781943381/new-logo_nhsjpc.png" alt="BWFi Logo" className="h-7 w-7 object-contain" />
           <span className="font-bold text-white">Tasks</span>
         </Link>
         <button
@@ -74,10 +74,10 @@ export function Sidebar({ profile, departments, isAdmin }: SidebarProps) {
         )}
       >
         {/* Brand */}
-        <div className="h-16 flex items-center gap-2.5 px-5 border-b border-white/10">
-          <img src="/logo.png" alt="BWFi Logo" className="h-8 w-8 object-contain" />
+        <Link href="/" className="h-16 flex items-center gap-2.5 px-5 border-b border-white/10 hover:bg-white/[0.04] transition-colors">
+          <img src="https://res.cloudinary.com/dkeqcvoqi/image/upload/v1781943381/new-logo_nhsjpc.png" alt="BWFi Logo" className="h-8 w-8 object-contain" />
           <span className="font-bold text-white">Browefixit Tasks</span>
-        </div>
+        </Link>
 
         {/* Nav */}
         <nav className="flex-1 overflow-y-auto p-3 space-y-1">

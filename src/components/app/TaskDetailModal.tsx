@@ -50,6 +50,7 @@ export function TaskDetailModal({
   const [saving, setSaving] = useState(false);
 
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setLocalTask(task);
   }, [task]);
 
@@ -250,7 +251,7 @@ export function TaskDetailModal({
       <div className="max-h-[calc(100vh-180px)] overflow-y-auto">
         <div className="grid lg:grid-cols-3 gap-0">
           {/* Main content */}
-          <div className="lg:col-span-2 p-6 space-y-6 border-r border-line">
+          <div className="lg:col-span-2 p-6 space-y-6 border-r border-transparent lg:border-line">
             {/* Title */}
             {editing ? (
               <Input
@@ -414,7 +415,7 @@ export function TaskDetailModal({
                   onChange={(e) =>
                     setPriority(e.target.value as TaskPriority)
                   }
-                  className="mt-1.5 h-9 text-sm"
+                  className="mt-1.5 text-sm"
                 >
                   <option value="low">Low</option>
                   <option value="medium">Medium</option>
@@ -437,7 +438,7 @@ export function TaskDetailModal({
                 <Select
                   value={assignedTo}
                   onChange={(e) => setAssignedTo(e.target.value)}
-                  className="mt-1.5 h-9 text-sm"
+                  className="mt-1.5 text-sm"
                 >
                   <option value="">Unassigned</option>
                   {members.map((m) => (

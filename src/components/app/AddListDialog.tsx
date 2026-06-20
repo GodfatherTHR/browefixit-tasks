@@ -24,8 +24,8 @@ export function AddListDialog({
       setName("");
       setAdding(false);
       onCreated();
-    } catch (e) {
-      console.error(e);
+    } catch {
+      // silently fail
     } finally {
       setLoading(false);
     }
@@ -35,7 +35,7 @@ export function AddListDialog({
     return (
       <button
         onClick={() => setAdding(true)}
-        className="w-full flex items-center justify-center gap-2 text-sm text-muted bg-white/60 hover:bg-white border border-line rounded-xl py-3 transition-colors"
+        className="w-full flex items-center justify-center gap-2 text-sm text-white/50 hover:text-white bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 rounded-xl py-3 transition-colors"
       >
         <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
           <line x1="12" y1="5" x2="12" y2="19" />

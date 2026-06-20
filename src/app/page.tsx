@@ -15,12 +15,12 @@ export default async function LandingPage() {
       <header className="sticky top-0 z-40 border-b border-brand-500/20 bg-black/75 backdrop-blur-xl">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 h-16 flex items-center justify-between">
           <Link href="/" className="flex items-center gap-2.5">
-            <img src="/logo.png" alt="BWFi Logo" className="h-8 w-8 object-contain" />
+            <img src="https://res.cloudinary.com/dkeqcvoqi/image/upload/v1781943381/new-logo_nhsjpc.png" alt="BWFi Logo" className="h-8 w-8 object-contain" />
             <span className="text-lg font-bold text-white">
               Browefixit Tasks
             </span>
           </Link>
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2 sm:gap-3 flex-wrap justify-end">
             {user ? (
               <Link href="/app">
                 <Button size="sm">Go to app →</Button>

@@ -31,7 +31,7 @@ export default async function ProfilePage() {
         {/* Avatar section */}
         <Card className="p-6">
           <h2 className="font-semibold text-ink mb-4">Profile Picture</h2>
-          <div className="flex items-center gap-6">
+          <div className="flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-6">
             <Avatar
               name={profile.full_name}
               src={profile.avatar_url}
@@ -78,7 +78,7 @@ export default async function ProfilePage() {
           <dl className="space-y-3 text-sm">
             <div className="flex justify-between">
               <dt className="text-muted">Email</dt>
-              <dd className="text-ink font-medium">{profile.email || user.email}</dd>
+              <dd className="text-ink font-medium break-all text-right">{profile.email || user.email}</dd>
             </div>
             <div className="flex justify-between">
               <dt className="text-muted">Member since</dt>

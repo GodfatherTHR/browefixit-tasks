@@ -30,8 +30,6 @@ export default async function DashboardPage() {
     (s, d) => s + d.overdue_tasks,
     0
   );
-  const overallProgress =
-    totalTasks > 0 ? Math.round((completedTasks / totalTasks) * 100) : 0;
 
   // Recent activity (all rows)
   const { data: recentActivity } = await supabase
@@ -50,10 +48,13 @@ export default async function DashboardPage() {
     .order("due_date", { ascending: true, nullsFirst: false })
     .limit(5);
 
+  // eslint-disable-next-line react-hooks/purity
+  const now = Date.now();
+
   return (
     <div className="p-6 lg:p-8 max-w-7xl mx-auto">
       {/* Header */}
-      <div className="flex items-center justify-between mb-8">
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-8">
         <div>
           <h1 className="text-2xl font-bold text-white">
             Welcome back, {profile.full_name?.split(" ")[0] || "there"} 👋
@@ -201,7 +202,7 @@ export default async function DashboardPage() {
               myTasks.map((t: any) => {
                 const meta = PRIORITY_META[t.priority as keyof typeof PRIORITY_META];
                 const overdue =
-                  t.due_date && new Date(t.due_date).getTime() < Date.now();
+                  t.due_date && new Date(t.due_date).getTime() < now;
                 return (
                   <Link
                     key={t.id}

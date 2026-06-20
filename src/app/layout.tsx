@@ -1,6 +1,7 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
+import ClickSpark from "@/components/ui/ClickSpark";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -14,6 +15,12 @@ export const metadata: Metadata = {
     "Trello-style task management for the Browefixit team. Track tasks across departments.",
 };
 
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  themeColor: "#030303",
+};
+
 export default function RootLayout({
   children,
 }: {
@@ -21,7 +28,17 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" className={inter.variable}>
-      <body>{children}</body>
+      <body>
+        <ClickSpark
+          sparkColor="#ff4d1f"
+          sparkSize={10}
+          sparkRadius={15}
+          sparkCount={8}
+          duration={400}
+        >
+          {children}
+        </ClickSpark>
+      </body>
     </html>
   );
 }
